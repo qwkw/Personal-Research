@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gamma Walls Have No Directional Insight</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]});"></script>
+<style>
+  @page { size: A4; margin: 22mm 22mm 24mm 22mm; }
+  html { background: #fff; }
+  body { font-family: Cambria, "Times New Roman", Georgia, serif; font-size: 10.6pt; line-height: 1.42;
+         color: #111; max-width: 166mm; margin: 0 auto; text-align: justify; hyphens: auto; }
+  h1 { font-size: 19pt; line-height: 1.2; text-align: center; margin: 0 0 4pt; font-weight: 600; }
+  .subtitle { text-align: center; font-size: 11.5pt; font-style: italic; margin: 0 0 8pt; color: #333; }
+  .byline { text-align: center; font-size: 11pt; margin: 0 0 4pt; letter-spacing: .02em; }
+  .note { text-align: center; font-size: 8.8pt; color: #555; margin: 0 0 14pt; }
+  .abstract { margin: 0 8mm 14pt; font-size: 9.8pt; }
+  .abstract h2 { text-align: center; font-size: 10.5pt; margin: 0 0 4pt; text-transform: uppercase; letter-spacing: .08em; }
+  .kw { font-size: 9pt; margin-top: 6pt; }
+  h2 { font-size: 12.5pt; margin: 16pt 0 5pt; font-weight: 600; }
+  h3 { font-size: 10.8pt; margin: 11pt 0 3pt; font-weight: 600; font-style: italic; }
+  p { margin: 0 0 6pt; }
+  figure { margin: 10pt 0 12pt; page-break-inside: avoid; break-inside: avoid; }
+  figure img { width: 90%; display: block; margin: 0 auto; }
+  figcaption { font-size: 8.9pt; line-height: 1.35; margin-top: 4pt; color: #222; }
+  figcaption b { font-weight: 600; }
+  .prop { margin: 8pt 0; padding: 6pt 9pt; border-left: 2.5pt solid #3b5ba5; background: #f6f7fa; page-break-inside: avoid; }
+  .prop b:first-child { font-variant: small-caps; }
+  table { border-collapse: collapse; margin: 8pt auto 4pt; font-size: 9pt; page-break-inside: avoid; }
+  th, td { padding: 2.5pt 8pt; text-align: right; }
+  th { border-bottom: .8pt solid #111; font-weight: 600; }
+  thead tr:first-child th { border-top: 1.2pt solid #111; }
+  tbody tr:last-child td { border-bottom: 1.2pt solid #111; }
+  td:first-child, th:first-child { text-align: left; }
+  td.l, th.l { text-align: left; }
+  .tcap { font-size: 8.9pt; text-align: center; margin: 10pt 0 2pt; }
+  .tnote { font-size: 8.4pt; color: #333; margin: 2pt 6mm 10pt; }
+  .pos { color: #1e6e50; } .neg { color: #b03a2e; }
+  ol.refs { font-size: 8.9pt; padding-left: 16pt; } ol.refs li { margin-bottom: 3pt; text-align: left; }
+  a { color: #23408f; text-decoration: none; }
+  .katex { font-size: 1.02em; }
+  .katex-display { margin: 6pt 0; }
+  .eq { display: flex; align-items: center; } .eq > div { flex: 1; } .eq .n { flex: 0 0 26pt; text-align: right; font-size: 9.6pt; }
+</style>
+</head>
+<body>
+
+<h1>Gamma Walls Have No Directional Insight</h1>
+<p class="subtitle">Dealer hedging flow tells you how price behaves near a strike, not which way it goes next</p>
+<p class="byline">@negvol · 2026</p>
+<p class="note">Working paper. A theory and simulation study: no market data is used.</p>
+
+<div class="abstract">
+<h2>Abstract</h2>
+<p>Options analytics publish "call walls" and "put walls" (the strikes with the most open interest or dealer gamma) and read them as direction: price should turn down at a call wall and up at a put wall. We argue that gamma walls carry no directional insight that a trader can use. The argument starts from the mechanics of delta hedging. Hedging on gamma changes the <i>second</i> moment of price, damping or amplifying moves near a strike. It leaves the <i>first</i> moment untouched. With prompt hedging, price remains a martingale through a wall: the odds of leaving up or down stay at one half, and a touch carries no expected move. The only drift hedging produces comes from charm net of a convexity term that nearly cancels it. Its sign depends on the dealer's side and on implied minus realized variance, and the wall shows neither. The one first-moment effect that survives is the dealer's delayed re-hedge of the move that made the touch. That effect is public, uninformed, gone within minutes, and can be pre-empted by faster traders. We simulate 40,000 sessions per configuration under three price-impact models. At the dealer gamma implied by Cboe's measured 0DTE positioning, a touch of a long-gamma call wall is followed by under one E-mini tick of expected move, and the odds of a lower price peak at 0.53 and return to 0.50 within about ten minutes. No fade rule clears a 0.5-point round-trip cost. Adding gamma-regime context does not change this. What walls do forecast is volatility and pinning. A literature review finds that every documented hedging effect is of that kind, and that comparable predictable flows have been competed away.</p>
+<p class="kw"><b>Keywords:</b> gamma exposure, dealer hedging, open interest, direction, support and resistance, pinning, 0DTE, price impact</p>
+</div>
+
+<h2>1&nbsp;&nbsp;Introduction</h2>
+<p>A popular claim in retail derivatives commentary runs as follows. Dealers are long the calls that customers sell and short the puts that customers buy. They delta-hedge, so they sell rallies toward heavy call strikes and buy dips toward heavy put strikes. The heaviest call strike is therefore "resistance" (a <i>call wall</i>), the heaviest put strike is "support" (a <i>put wall</i>), and the level where aggregate dealer gamma changes sign is a "flip" between calm and trending markets. Vendors compute these levels daily from open interest (OI), following the gamma exposure (GEX) measure popularised by SqueezeMetrics [1]. The claim is <b>directional</b>: a wall is supposed to tell you which way price will go when it gets there.</p>
+<p>This paper argues that it does not. We call information <i>directionally insightful</i> if, after a trader observes it, the expected signed return over some horizon differs from zero by more than the cost of acting on it. We show that a gamma wall fails this test for structural reasons. The hedging flow behind a wall acts on the <i>size</i> of price moves, not their <i>sign</i>.</p>
+<p>The mechanism is real, and we do not dispute it. Delta hedging by option market makers moves prices [2, 3], pins them to strikes at expiry [2, 4, 5], and changes the persistence of intraday moves [6, 7]. Each of these documented effects concerns volatility, clustering, or autocorrelation. None says that price at a wall will go one way rather than the other. Our contribution is to show why that is the case, and why it stays the case when the trader also knows the gamma regime.</p>
+<p>We make four contributions. (i) We separate what hedging does to the first and second moments of price, and show that a gamma concentration enters only the second unless hedging is delayed (Section 3). (ii) We show that the one structural drift, the "magnet" toward a strike, is set by the variance risk premium and the dealer's side, neither of which the wall reveals. (iii) We measure the directional content of a wall touch directly in a simulation with hedging lag, permanent and transient impact, and arbitrageurs, calibrated to Cboe's direct measurement of 0DTE market-maker positioning (Sections 4&ndash;5). (iv) We review the evidence on whether hedging effects are large and persistent enough to trade, and on whether comparable flows have been competed away (Section 6).</p>
+<p>The scope is deliberate. With no market data, we cannot show that walls fail in real markets. We show that the mechanism behind them produces no usable direction, and we state the empirical test that would settle the question (Section 7).</p>
+
+<h2>2&nbsp;&nbsp;How dealer hedging flow works</h2>
+<h3>2.1&nbsp;&nbsp;Delta, gamma, charm and vanna</h3>
+<p>A dealer whose option book has delta \(D(S,t,\sigma)\) holds \(-D\) units of the underlying to stay delta-neutral. Any change in \(D\) forces a trade. To second order in price,</p>
+<div class="eq"><div>$$dQ \;=\; -\,dD \;=\; -\Big(\Gamma\,dS \;+\; \tfrac12\,\Gamma_S\,d\langle S\rangle \;+\; D_t\,dt \;+\; D_\sigma\,d\sigma\Big),$$</div><span class="n">(1)</span></div>
+<p>where \(\Gamma = D_S\) is gamma, \(\Gamma_S\) its slope in price, \(D_t\) charm and \(D_\sigma\) vanna. Only the first term depends on the direction of the move, and it always opposes the move (long gamma) or follows it (short gamma). It reacts to direction; it does not set it. The second term is a convexity flow that arises from oscillation in either direction. The third flows with the clock. The fourth flows with implied volatility, which we hold fixed.</p>
+<p>The industry GEX statistic aggregates the first term across strikes as dollars of hedge per 1% move,</p>
+<div class="eq"><div>$$\mathrm{GEX} \;=\; \sum_K s_K\,\Gamma_K\,\mathrm{OI}_K\times 100\times S^2\times 0.01,$$</div><span class="n">(2)</span></div>
+<p>with the sign \(s_K\) set by convention: +1 for calls and &minus;1 for puts ("dealers long calls, short puts") [1]. OI records how many contracts are open, not who holds which side, so \(s_K\) is an assumption.</p>
+
+<h3>2.2&nbsp;&nbsp;Feedback from hedging to price</h3>
+<p>Let non-hedging order flow move price by \(\sigma_0 S\,dW\), and let hedge trades move it with linear impact \(\lambda\): \(dS = \sigma_0 S\,dW + \lambda\,dQ\). Substituting (1) without vanna gives the feedback form of Frey and Stremme [8] and Platen and Schweizer [9]:</p>
+<div class="eq"><div>$$\big(1+\lambda\Gamma\big)\,dS \;=\; \underbrace{\sigma_0 S\,dW}_{\text{direction}} \;-\; \underbrace{\lambda\Big(D_t + \tfrac12\,\Gamma_S\,\sigma_r^2S^2\Big)dt}_{\text{drift}},$$</div><span class="n">(3)</span></div>
+<p>where \(\sigma_r\) is realized volatility. We write \(\kappa \equiv \lambda\Gamma\) for the <b>dealer feedback</b>, the fraction of a move that the hedge pushes back. \(\kappa&gt;0\) means dealers are long gamma, \(\kappa&lt;0\) short. Equation (3) makes the argument of this paper visible. Gamma appears in the factor \(1+\kappa\) that <i>rescales</i> the random shock, and in nothing that chooses its sign. The direction of each move still comes from \(dW\), the order flow that has nothing to do with dealers.</p>
+
+<h3>2.3&nbsp;&nbsp;Calibrating the size of the effect</h3>
+<p>Cboe sees every SPX transaction tagged as customer or market maker. For 0DTE SPX options it reports customer flow "remarkably balanced between buy vs. sell". On one sample day market makers ended net short only about 3,000 contracts on 107,000 traded, and their hedging needs were 0.04%&ndash;0.17% of daily S&amp;P futures liquidity per 1% move [10]. Under the square-root impact law [11], trading a fraction \(h\) of daily volume moves price by about \(Y\sigma_d\sqrt{h}\) with \(Y\approx1\). Over a one-sigma day this gives</p>
+<div class="eq"><div>$$\kappa \;\approx\; Y\sqrt{h} \;\approx\; 0.02\text{ to }0.04 .$$</div><span class="n">(4)</span></div>
+<p>That figure covers all 0DTE market-maker gamma at once. A single strike holds a fraction of it, and Cboe's numbers exclude SPY and E-mini options. We treat \(\kappa\in[0.01,0.05]\) as the central range and sweep up to 0.3 as a generous bound. Concave impact implies a larger \(\kappa\) for small moves, which is a further reason for the wide sweep.</p>
+
+<h2>3&nbsp;&nbsp;Why hedging flow carries no direction</h2>
+<div class="prop"><b>Proposition 1 (most walls carry no local information).</b> The gamma of a strike-\(K\) option is proportional to \(\phi(d_1)\) with \(d_1\approx\ln(S/K)/(\sigma_{iv}\sqrt\tau)\), so its width in price is about \(\sigma_{iv}S\sqrt\tau\). Relative to one day's realized move, that width is \((\sigma_{iv}/\sigma_r)\sqrt{252\,\tau}\), which falls below one only when \(\tau\) is under about one trading day. A monthly strike's gamma is flat across any single day's range. It cannot distinguish one intraday price from another, let alone favour a direction at one of them.</div>
+<p>Figure 1(a) shows this. With the same number of contracts, a 30-DTE strike contributes an almost constant \(\kappa\) across \(\pm1.5\sigma_d\). Only a 0DTE strike is local, and its gamma narrows and grows through the session to about 1.8 times its midday peak in the last hour. A wall drawn from monthly OI has no intraday mechanism at all. One drawn from 0DTE OI has a mechanism, but that OI is opened and closed within the session, so yesterday's numbers do not record it.</p>
+
+<div class="prop"><b>Proposition 2 (gamma acts on size, not sign).</b> Suppose hedging is instantaneous, impact is permanent, and the drift in (3) is negligible. Then \(dS=\sigma(S)\,dW\) with \(\sigma(S)=\sigma_0S/(1+\kappa(S))\), a driftless diffusion. Its scale function is linear, so for any \(a&gt;0\)
+$$\Pr\big(S \text{ hits } K+a \text{ before } K-a \,\big|\, S_0=K\big)=\tfrac12,\qquad \mathbb{E}\big[S_{t+h}-S_t\,\big|\,S_t=K\big]=0 .$$
+By optional stopping, every bounded rule that enters at a wall has zero expected P&amp;L. The wall changes only the occupation density, proportional to \((1+\kappa(S))^2\). Price lingers near a long-gamma strike and moves through a short-gamma one faster. Neither changes the odds of which side it leaves from.</div>
+<p>Long-gamma hedging opposes moves <i>in both directions</i>. A rally into a call wall is slowed, but so is the decline away from it. Calling the resulting quiet zone "resistance" mistakes lower volatility for a directional force. A short-gamma wall is the mirror image: moves through it speed up in both directions, so it is not "acceleration upward" either.</p>
+
+<div class="prop"><b>Proposition 3 (the one structural drift has an unknown sign).</b> Differentiating the Black&ndash;Scholes equation (\(r=0\)) in \(S\) gives \(D_t + \tfrac12\sigma_{iv}^2S^2\Gamma_S = -\sigma_{iv}^2 S\Gamma\). Substituting into (3), the drift of price is
+$$\mu(S)\;=\;\frac{\lambda}{1+\kappa}\Big[\tfrac12\,\Gamma_S\,S^2\big(\sigma_{iv}^2-\sigma_r^2\big)\;+\;\sigma_{iv}^2S\,\Gamma\Big].$$
+The second term is of order \(\kappa\sigma_{iv}^2\) per year, negligible intraday. The first changes sign across the strike, because \(\Gamma_S&gt;0\) below a gamma peak and \(&lt;0\) above it. Its direction is the product of three signs: the side of the strike price is on, the dealer's side (via \(\Gamma\)), and implied minus realized variance. For a long-gamma book it points <i>toward</i> \(K\) from both sides when realized volatility is below implied. It vanishes when they are equal, and points <i>away</i> from \(K\) when realized exceeds implied.</div>
+<p>Two features of this drift matter for direction. First, even when it exists it points toward the strike from below. A long-gamma call wall approached from beneath therefore <i>attracts</i> price rather than repelling it, which is the opposite of resistance. Second, its size is small. Charm on its own pulls hard toward the strike; this is the pinning mechanism of Avellaneda and Lipkin [5]. But the convexity flow pushes the other way, and at realized equal to implied it cancels about 90% of the charm flow through most of the session (Figure 1(b)). The residual depends on the day's variance risk premium, which is unknown in advance. Golez and Jackwerth [4] find pinning in S&amp;P 500 futures on serial-option expiry days but movement <i>away</i> from the strike around index-option expiries. Closely related contracts can thus show drifts of opposite sign.</p>
+
+<div class="prop"><b>Proposition 4 (the only first-moment effect is borrowed from price, and it is public).</b> If dealers re-hedge with a lag \(L\), the hedge at \(t+L\) is a known function of the move at \(t\), and returns carry a predictable component of roughly \(-\kappa\,r_t\) over the next \(L\). Its direction is the opposite of the last move, so it comes from price, not from the wall. The wall only sets its size. The component is uninformed, computable from public data and short-lived. Liquidity providers who anticipate it trade ahead of it until their marginal profit equals their cost [12, 13], so what is left for anyone slower is bounded by the fastest participant's cost. Where part of the impact is transient, even this reverses: price under-reacts, then catches up as the impact decays.</div>
+
+<p class="tcap"><b>Table 1.</b> What a gamma wall can and cannot tell you, under the mechanism of Section 2</p>
+<table>
+<thead><tr><th class="l">Quantity</th><th class="l">Does the wall carry information about it?</th><th class="l">Why</th></tr></thead>
+<tbody>
+<tr><td class="l">Volatility near the strike</td><td class="l">Yes, if the dealer's side is known</td><td class="l">\(\sigma(S)=\sigma_0S/(1+\kappa)\), Prop. 2</td></tr>
+<tr><td class="l">Time spent near the strike; pin at expiry</td><td class="l">Yes, same condition</td><td class="l">occupation density \(\propto(1+\kappa)^2\)</td></tr>
+<tr><td class="l">Odds of leaving up vs down</td><td class="l">No</td><td class="l">driftless diffusion, Prop. 2</td></tr>
+<tr><td class="l">Expected move after a touch</td><td class="l">No (sign unknown, size \(\approx0\))</td><td class="l">drift sign needs dealer side and VRP, Prop. 3</td></tr>
+<tr><td class="l">Next-minute reversal of the touch</td><td class="l">Size only; sign comes from price</td><td class="l">hedging lag, public and pre-emptable, Prop. 4</td></tr>
+</tbody></table>
+
+<figure>
+<img src="figs/f1_mechanism.png" alt="Figure 1">
+<figcaption><b>Figure 1. Mechanism.</b> (a, top) Dealer feedback \(\kappa(S)\) for one long-gamma strike, scaled to 1 at the strike at midday, at the open, midday and last hour of a 0DTE session, against a 30-DTE strike with the same number of contracts. Price is in realized daily sigma (0.857%, about 51 E-mini points at 6,000). (b, bottom) Expected dealer buying per 30 minutes at a fixed price 0.3&sigma; below a long-gamma 0DTE strike, in basis points of impact at \(\kappa=1\). "Charm only" is the time-decay flow. "Net" adds the convexity flow \(\tfrac12D_{xx}\sigma_r^2\,dt\) at three ratios of realized to implied volatility. Black&ndash;Scholes, implied volatility 16%, analytic.</figcaption>
+</figure>
+
+<h2>4&nbsp;&nbsp;Simulation design</h2>
+<p><b>Price.</b> One regular session has 390 one-minute steps. The log price relative to the open is split into an exogenous random walk and two impact states,</p>
+<div class="eq"><div>$$x_t = f_t + P_t + T_t,\qquad f_t = f_{t-1}+\sigma_1\varepsilon_t,\qquad \varepsilon_t\sim N(0,1),$$</div><span class="n">(5)</span></div>
+<p>with \(\sigma_1=\sigma_r/\sqrt{390}\). Realized volatility is 85% of the 16% implied volatility, a typical variance risk premium, so the daily sigma is 0.857%. \(P\) and \(T\) are the permanent and transient impact of hedge trades. The direction of every move originates in \(\varepsilon_t\).</p>
+<p><b>Dealer book.</b> The dealer holds \(n\) options at strike \(K\), which expire at the close (0DTE) unless stated, plus an optional flat background gamma \(g\). The book's delta in impact units is \(D(x,\tau)=n\,N(d_1)+g\,x\). \(n\) is scaled so that the feedback at the strike at midday equals a chosen \(\kappa\). Dealers stop re-hedging in the last 30 minutes. Unless stated, dealers are <b>long</b> gamma at the call wall, as the wall claim assumes. This is the best case for the claim.</p>
+<p><b>Hedging, impact and arbitrage.</b> A share \(\phi\) of each delta change is traded within the same minute. This stands for arbitrageurs who pre-empt the predictable hedge, so its impact lands immediately. The remaining \(1-\phi\) trades one minute later:</p>
+<div class="eq"><div>$$q_t = -(1-\phi)\big(D_{t-1}-D_{t-2}\big) - \phi\big(D_t - D_{t-1}\big),\quad P_t = P_{t-1}+p\,q_t,\quad T_t=\rho\,T_{t-1}+(1-p)\,q_t .$$</div><span class="n">(6)</span></div>
+<p>Here \(p\) is the permanent share of impact and \(\rho=e^{-1/\theta}\) the per-minute decay of the transient part. The same-minute term is solved exactly by fixed-point iteration, so it includes the convexity flow. Table 2 lists the three impact models.</p>
+
+<p class="tcap"><b>Table 2.</b> Impact models</p>
+<table>
+<thead><tr><th>Model</th><th>Same-minute share \(\phi\)</th><th>Permanent share \(p\)</th><th>Transient e-fold \(\theta\)</th><th class="l">Role</th></tr></thead>
+<tbody>
+<tr><td>A frictionless</td><td>1</td><td>1</td><td>&ndash;</td><td class="l">Proposition 2 benchmark</td></tr>
+<tr><td>B baseline</td><td>0</td><td>0.5</td><td>15 min</td><td class="l">1-min lag, half transient</td></tr>
+<tr><td>C lag + permanent</td><td>0</td><td>1</td><td>&ndash;</td><td class="l">most favourable to direction</td></tr>
+</tbody></table>
+
+<p><b>Measures.</b> The call wall sits 0.5&sigma; (about 26 points) above the open. On the first touch from below we record (i) the signed move over the next \(h\) minutes, \(h\in\{1,\dots,60\}\), and the probability that it is negative, and (ii) the P&amp;L of a fade. The fade goes short \(d\) minutes after the touch with target and stop both at \(\pm0.15\sigma\) (7.7 points), and closes any open trade at the session close. Costs are 0.5 points per round trip: one tick of slippage on each side plus fees.</p>
+<p><b>Estimation.</b> Each configuration runs 40,000 sessions. Without hedging, \(x\) is a martingale, so the move after any stopping time has mean exactly zero and is down with probability exactly one half. We therefore estimate each quantity as the paired difference between the hedged world and a no-hedging world driven by the <i>same</i> shocks, each centred on its own touches:</p>
+<div class="eq"><div>$$\widehat{\text{effect}}=\frac{\tfrac1N\sum_i\big(z_i^{\kappa}-z_i^{0}\big)}{\Pr(\text{touch})},$$</div><span class="n">(7)</span></div>
+<p>where \(z_i\) is the session's move or P&amp;L (or the down indicator minus one half), and zero if the session has no touch. The estimator is unbiased for the absolute effect. Pairing cuts the noise most at small \(\kappa\), where the two worlds' paths stay close.</p>
+
+<h2>5&nbsp;&nbsp;Results</h2>
+<h3>5.1&nbsp;&nbsp;Direction after a touch</h3>
+<p>Figure 2 is the paper's central exhibit. In the frictionless model A, the expected move after touching a long-gamma call wall is zero at every horizon from 1 to 60 minutes, and the probability of a lower price is 0.50 to within one standard error, even at \(\kappa=0.2\). This is Proposition 2 in the simulation.</p>
+<p>At the Cboe-implied \(\kappa=0.05\), the lagged models show the hedging-lag effect of Proposition 4 and nothing more. In model B the touch is followed by &minus;0.18 points over one minute, less than one 0.25-point E-mini tick, with a 0.528 probability of a lower price. By ten minutes both are back to zero and one half. After an hour the move is <i>positive</i> (+0.13) as the transient impact unwinds. In model C, where impact is fully permanent, the &minus;0.18-point step persists, but it never grows. The probability of a lower price falls from 0.529 at one minute to 0.505 at an hour. Whatever "resistance" there is amounts to the dealer's one-minute re-hedge of the move that produced the touch.</p>
+<p>A material directional effect needs \(\kappa=0.2\), four times the top of the Cboe-implied range. Even there the effect is front-loaded. The probability of a lower price is 0.61&ndash;0.62 at one minute and falls to 0.50 (model B) or 0.52 (model C) by the hour. In model B the expected move turns positive between fifteen and thirty minutes.</p>
+<figure>
+<img src="figs/f7_direction.png" alt="Figure 2">
+<figcaption><b>Figure 2. Directional content of a wall touch.</b> (a, top) Expected signed move after the first touch of a long-gamma 0DTE call wall from below, in E-mini points, by horizon. Negative values mean "resistance" works. The dashed line marks the move needed to cover a 0.5-point round trip. (b, bottom) Probability that price is lower after \(h\) minutes. The legend gives impact model and \(\kappa\). Paired estimator (7), 40,000 sessions per line, &plusmn;2 standard errors.</figcaption>
+</figure>
+
+<h3>5.2&nbsp;&nbsp;Trading the direction: fading the wall</h3>
+<p>A fade converts any directional content into P&amp;L. Table 3 and Figure 3 report it. In model A the rejection probability stays at 0.49&ndash;0.50 and the edge is indistinguishable from zero at every \(\kappa\). In model B the edge rises with \(\kappa\) but stays below cost throughout: +0.06 points at \(\kappa=0.05\) and +0.31 at \(\kappa=0.3\). Only model C at \(\kappa\geq0.2\) clears 0.5 points, and even at \(\kappa=0.3\) the rejection probability is only 0.555.</p>
+
+<p class="tcap"><b>Table 3.</b> Gross fade edge per trade at the touch (E-mini points, &plusmn; standard error), entry delay 0</p>
+<table>
+<thead><tr><th>\(\kappa\) at wall</th><th>A frictionless</th><th>B baseline</th><th>C lag + permanent</th><th>Clears 0.5-pt cost?</th></tr></thead>
+<tbody>
+<tr><td>0.025</td><td>+0.04 &plusmn; 0.03</td><td>+0.04 &plusmn; 0.02</td><td>+0.12 &plusmn; 0.02</td><td>no</td></tr>
+<tr><td>0.05</td><td>+0.07 &plusmn; 0.04</td><td>+0.06 &plusmn; 0.03</td><td>+0.23 &plusmn; 0.03</td><td>no</td></tr>
+<tr><td>0.10</td><td>+0.03 &plusmn; 0.05</td><td>+0.09 &plusmn; 0.04</td><td>+0.40 &plusmn; 0.05</td><td>no</td></tr>
+<tr><td>0.20</td><td>+0.04 &plusmn; 0.07</td><td>+0.13 &plusmn; 0.05</td><td class="pos">+0.75 &plusmn; 0.06</td><td>C only</td></tr>
+<tr><td>0.30</td><td>&minus;0.01 &plusmn; 0.08</td><td>+0.31 &plusmn; 0.06</td><td class="pos">+1.09 &plusmn; 0.07</td><td>C only</td></tr>
+<tr><td>&minus;0.20 (short)</td><td>+0.08 &plusmn; 0.06</td><td class="neg">&minus;0.08 &plusmn; 0.05</td><td class="neg">&minus;0.72 &plusmn; 0.06</td><td>&ndash;</td></tr>
+</tbody></table>
+<p class="tnote">40,000 sessions per cell, about 21,000&ndash;26,000 trades. Paired estimator (7). Wall 0.5&sigma; above the open; target and stop &plusmn;7.7 points.</p>
+<figure>
+<img src="figs/f4_fade_vs_kappa.png" alt="Figure 3">
+<figcaption><b>Figure 3. Fading the touch.</b> (a, top) Probability that the target is hit before the stop. (b, bottom) Gross P&amp;L per trade with &plusmn;2 standard errors, against the 0.5-point round-trip cost. The shaded band marks the \(\kappa\) range implied by Cboe's 0DTE positioning, eq. (4). 40,000 sessions per point; delay 0.</figcaption>
+</figure>
+
+<h3>5.3&nbsp;&nbsp;The direction that exists belongs to whoever is fastest</h3>
+<p>The directional effects in Sections 5.1&ndash;5.2 come from the hedging lag, so they belong to whoever trades inside it (Figure 4(a)). In model C at \(\kappa=0.2\), the fade earns +0.70 points with zero delay, &minus;0.13 one minute later and about zero afterwards. In model B the sign <i>reverses</i> after the lag. One minute after the touch the fade loses 0.27 points at \(\kappa=0.1\) and 0.65 at \(\kappa=0.2\), because the transient part of the damping unwinds and price catches up. So the same wall implies "fade" in one impact model and "follow" in the other. That distinction cannot be made from open interest.</p>
+<p>Arbitrage removes what is left (Figure 4(b)). As the share of hedge flow priced within the minute rises from 0 to 1, the fade edge at \(\kappa=0.2\) falls from +0.09 to &minus;0.57 points. With prompt hedging and partly transient impact, a long-gamma wall produces under-reaction followed by continuation: if it has any directional tendency at all, it is the opposite of resistance.</p>
+<figure>
+<img src="figs/f5_delay_arbitrage.png" alt="Figure 4">
+<figcaption><b>Figure 4. Timing and arbitrage.</b> (a, top) Fade P&amp;L by entry delay after the touch; the legend gives model and \(\kappa\). (b, bottom) Fade P&amp;L at zero delay as the share \(\phi\) of hedge flow anticipated by arbitrageurs rises, model B. &plusmn;2 standard errors; 40,000 sessions per point.</figcaption>
+</figure>
+
+<h3>5.4&nbsp;&nbsp;Context does not supply direction</h3>
+<p>Because OI does not reveal who is long, a trader reading direction from a wall is in effect betting on the dealer's side. In model B the expected fade P&amp;L is positive only if the wall is long gamma with probability above about 0.7&ndash;0.8, and even then it stays under 0.05 points (Figure 5(a)). Cboe's direct data show 0DTE customer flow close to balanced [10], so a confident sign is hard to justify.</p>
+<p>Gamma-regime context does not help either (Figure 5(b)). We add a flat background gamma of &plusmn;0.1 (a "positive" or "negative" gamma regime) and compare the fade at the wall with the same fade at a level of equal distance that has no OI. In the positive regime the wall earns &minus;0.03 points at zero delay and the placebo level &minus;0.14; with two minutes' delay the figures are &minus;0.58 and &minus;0.42. In the negative regime they are +0.02 and &minus;0.01 at zero delay, and +0.05 and +0.22 at two minutes. The regime changes how all moves behave. The wall adds no reliable directional increment over a level with no OI, and none of the eight cells comes near the cost.</p>
+<figure>
+<img src="figs/f6_sign_regime.png" alt="Figure 5">
+<figcaption><b>Figure 5. Sign and regime.</b> (a, top) Expected fade P&amp;L when the wall is long gamma with probability \(\pi\) and short otherwise, model B. (b, bottom) Fade at the wall (\(\kappa=+0.1\)) against a same-distance level with no OI, with background gamma of +0.1 or &minus;0.1 and entry delays of 0 and 2 minutes. Red bars are losses. &plusmn;2 standard errors; 40,000 sessions per book.</figcaption>
+</figure>
+
+<h3>5.5&nbsp;&nbsp;What walls do predict: volatility and pinning</h3>
+<p>Walls are not uninformative; their information concerns the second moment. Near a long-gamma 0DTE strike, 15-minute volatility falls to 0.93 times its no-hedging value at \(\kappa=0.1\) and 0.87 at \(\kappa=0.2\). Short gamma raises it to 1.08 and 1.18 (Figure 6). The profile is symmetric about the strike, as Proposition 2 requires. Long gamma also pins the close: in model B at \(\kappa=0.2\), 5.0% of sessions close within 0.05&sigma; of the strike, against 3.9% without hedging and 2.8% under short gamma (Figure 7). Both effects say <i>how much</i> price will move and <i>where it is likely to sit</i>. Neither says which way it will go.</p>
+<figure>
+<img src="figs/f3_local_vol.png" alt="Figure 6">
+<figcaption><b>Figure 6. Local volatility.</b> Volatility of 15-minute moves by starting distance from a 0DTE strike at the open, divided by the no-hedging value. Model B, 40,000 sessions per book. One-minute volatility is not used: under lagged hedging, negative autocorrelation inflates one-step variance even when dealers are long gamma, while it damps multi-step variance.</figcaption>
+</figure>
+<figure>
+<img src="figs/f2_paths_pinning.png" alt="Figure 7">
+<figcaption><b>Figure 7. Pinning without direction.</b> (a, top) One session under three dealer books driven by identical shocks; the strike sits 0.2&sigma; above the open. The three paths share every turn, because the turns come from order flow. (b, bottom) Distribution of the close relative to the strike, 40,000 sessions per book, model B, \(|\kappa|=0.2\). The long-gamma book concentrates closes around the strike from both sides.</figcaption>
+</figure>
+
+<p class="tcap"><b>Summary of results.</b> Across every configuration with \(|\kappa|\leq0.05\) (all three models, both dealer signs, and entry delays of 0&ndash;10 minutes in model B), the largest directional effect is 0.23 points per trade, under half the round-trip cost. At \(\kappa=0.05\) the probability of a lower price after a touch never exceeds 0.53 at any horizon. Configurations that clear the cost need \(\kappa\geq0.2\), last one hedging lag, and point in a direction that depends on unobservable impact parameters.</p>
+
+<h2>6&nbsp;&nbsp;What the literature shows</h2>
+<h3>6.1&nbsp;&nbsp;Documented hedging effects concern size, persistence and clustering</h3>
+<p>The theory of hedging feedback is a theory of volatility: Frey and Stremme [8], Platen and Schweizer [9] and Sircar and Papanicolaou [14] show how hedging raises or lowers it. Avellaneda and Lipkin [5] derive pinning as a drift toward the strike that occurs "with positive, but not certain, probability". The empirical record matches.</p>
+<ul>
+<li>Ni, Pearson and Poteshman [2] find that stocks with listed options cluster at strike prices on expiration dates.</li>
+<li>Ni, Pearson, Poteshman and White [3] show that market makers' hedge rebalancing affects stock volatility and the probability of large moves well beyond expiration weeks.</li>
+<li>Golez and Jackwerth [4] document pinning in S&amp;P 500 futures worth at least $115 million in notional per expiration day, and drift away from strikes around index-option expiries.</li>
+<li>Barbon and Buraschi [7] link large dealer gamma imbalances to intraday momentum and reversal, most strongly in illiquid markets.</li>
+</ul>
+<p>Each of these is a statement about volatility, clustering or the persistence of moves.</p>
+<p>The closest thing to a directional result is Baltussen, Da, Lammers and Martens [6]. They find that the last half hour of trading moves in the direction of the rest of the day, more strongly on negative net-gamma days, with no significant effect on positive ones, and that the move reverses over the following days. Even here the <i>direction</i> comes from the day's own return; gamma governs only whether that move persists. This is Proposition 4 at a daily horizon. Gamma can tell you how an existing move behaves. It cannot tell you which way the next one goes, and no study we found claims that a wall does.</p>
+
+<h3>6.2&nbsp;&nbsp;The effects are small, balanced, or already priced</h3>
+<p>Direct measurement makes dealer flow look small. Cboe finds 0DTE customer flow "remarkably balanced", with market-maker hedging needs of 0.04%&ndash;0.17% of daily S&amp;P futures liquidity [10]. That is about an order of magnitude below what Section 5 needs for a tradeable effect. Dim, Eraker and Vilkov [15] report no evidence that 0DTE open-interest gamma propagates into or unconditionally raises index volatility; we take this from the paper's abstract and secondary summaries, not the full text.</p>
+<p>Where a predictable, non-informational flow has been well known and tradeable, its price effect has tended to shrink.</p>
+<ul>
+<li>Greenwood and Sammon [16] show the S&amp;P 500 index-inclusion effect falling from 7.4% in the 1990s to under 1% in the last decade. Front-running by arbitrageurs and higher liquidity are among the explanations they discuss.</li>
+<li>Ivanov and Lenkey [17] find that once capital flows are counted, leveraged-ETF rebalancing has an economically insignificant effect on late-day returns and volatility, in contrast to earlier estimates that it explained a third or more of late-day volatility.</li>
+<li>McLean and Pontiff [18] find returns to published predictors 26% lower out of sample and 58% lower after publication.</li>
+<li>Gao, Han, Li and Zhou [19] document market intraday momentum in SPY. Whether it has since decayed is an open question in the peer-reviewed literature.</li>
+</ul>
+
+<h3>6.3&nbsp;&nbsp;What we did not find</h3>
+<p>We found no peer-reviewed study that tests OI walls as directional levels against placebo levels, and none that directly documents decay of gamma-hedging predictability after publication. The case that any residual effect is competed away therefore rests on three indirect supports: the small, balanced flows Cboe measures, the competition argument of Proposition 4, and comparable flows that did decay. It does not rest on a direct test.</p>
+
+<h2>7&nbsp;&nbsp;Discussion and limitations</h2>
+<p><b>Why walls look directional on charts.</b> If a wall rejects price with probability one half, half of all touches "hold". Among ten touches on a chart, seven or more hold with probability 17% (binomial, \(p=\tfrac12\)), so a convincing chart is common under no effect at all. Three habits make the illusion stronger. Charts are kept and shared for the touches that held. Walls recomputed intraday from flow move toward where price has been. And a long-gamma strike genuinely quietens price, which looks like a market "respecting" a level. Proposition 2 and Figure 6 show that the quiet is real while the direction is not.</p>
+<p><b>Why context does not rescue the wall.</b> Gamma and delta regimes describe \(\kappa\) averaged across strikes. They predict volatility and autocorrelation, as both the literature and our simulation show, but not the sign of the next move at a level. A usable directional read from a wall would need four things at once:</p>
+<ol>
+<li>the dealer's side, which OI does not reveal;</li>
+<li>the day's variance risk premium, which sets the sign of the drift in Proposition 3;</li>
+<li>the permanent share of impact, which decides whether to fade or follow;</li>
+<li>an entry inside the hedging lag, ahead of faster participants.</li>
+</ol>
+<p>A trader who had all four would be trading microstructure, and the wall would add nothing.</p>
+<p><b>Self-fulfilling walls.</b> A published wall could matter because many traders act on it, not because of dealers. That channel lies outside our model. It meets the same objection as Proposition 4: a public level that draws predictable orders invites participants who trade ahead of them.</p>
+<p><b>Limitations.</b> The model has one strike and constant implied volatility, so no vanna. Impact is linear with one transient time scale, the grid is one minute, and other traders do not react to price. The calibration (4) is a rough mapping from Cboe's ratio through the square-root law, which is why the sweep extends well beyond it. Real books hold many strikes, and real impact may be more concave. The conclusions concern the mechanism; they are not estimates of real-world P&amp;L.</p>
+<p><b>The empirical test this implies.</b> A direct test needs:</p>
+<ol>
+<li>daily strike-level OI for SPX and SPXW, with open/close and customer/market-maker flags (Cboe Open-Close data), so that the dealer's side is measured rather than assumed;</li>
+<li>intraday E-mini or SPX prices;</li>
+<li>pre-registered definitions of a wall, a touch and the outcome horizons;</li>
+<li>placebo levels at equal distance with no OI, and round-number placebos;</li>
+<li>the paired, cost-inclusive evaluation used here.</li>
+</ol>
+<p>The model predicts:</p>
+<ol>
+<li>a probability of a lower price after a call-wall touch within a few points of one half at every horizon beyond a few minutes;</li>
+<li>no wall-specific excess over placebo levels;</li>
+<li>symmetric volatility damping around long-gamma 0DTE strikes;</li>
+<li>a pin effect that scales with implied minus realized variance.</li>
+</ol>
+<p>Finding a large, persistent, wall-specific directional effect would contradict the mechanism described here and point to a different one.</p>
+
+<h2>8&nbsp;&nbsp;Conclusion</h2>
+<p>Gamma walls are informative, but about the wrong thing for a directional trader. Hedging on gamma rescales price moves near a strike and changes where price tends to sit. It does not choose the sign of the next move, which still comes from order flow. The one structural drift has a sign set by quantities the wall does not show, and it attracts price from below a long-gamma call wall rather than repelling it. The one predictable reversal is the dealer's own re-hedge, a public flow lasting about a minute that faster participants can pre-empt. At the gamma that market makers actually carry, a touch of a call wall is followed by less than one tick of expected move, and the odds of a lower price return to a coin flip within minutes. Gamma walls have no directional insight.</p>
+
+<h2>Code and reproducibility</h2>
+<p>All results come from <code>sim.py</code> in this paper's folder (numpy/scipy, fixed seeds 11&ndash;51, 40,000 sessions per configuration). It writes every figure and <code>results.json</code>. No market data is used.</p>
+
+<h2>References</h2>
+<ol class="refs">
+<li>SqueezeMetrics (2016, rev. 2017). <i>Gamma Exposure (GEX)</i>. White paper. <a href="https://slopeofhope.com/wp-content/uploads/2020/11/GEX-white_paper.pdf">copy</a>.</li>
+<li>Ni, S. X., Pearson, N. D., &amp; Poteshman, A. M. (2005). Stock price clustering on option expiration dates. <i>Journal of Financial Economics</i>, 78(1), 49&ndash;87.</li>
+<li>Ni, S. X., Pearson, N. D., Poteshman, A. M., &amp; White, J. (2021). Does option trading have a pervasive impact on underlying stock prices? <i>Review of Financial Studies</i>, 34(4), 1952&ndash;1986. <a href="https://ideas.repec.org/a/oup/rfinst/v34y2021i4p1952-1986..html">link</a>.</li>
+<li>Golez, B., &amp; Jackwerth, J. C. (2012). Pinning in the S&amp;P 500 futures. <i>Journal of Financial Economics</i>, 106(3), 566&ndash;585. <a href="https://ideas.repec.org/a/eee/jfinec/v106y2012i3p566-585.html">link</a>.</li>
+<li>Avellaneda, M., &amp; Lipkin, M. D. (2003). A market-induced mechanism for stock pinning. <i>Quantitative Finance</i>, 3(6), 417&ndash;425. <a href="https://math.nyu.edu/inmemoriam/avellaneda/stock_pinning.html">link</a>.</li>
+<li>Baltussen, G., Da, Z., Lammers, S., &amp; Martens, M. (2021). Hedging demand and market intraday momentum. <i>Journal of Financial Economics</i>, 142(1), 377&ndash;403. <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3760365">link</a>.</li>
+<li>Barbon, A., &amp; Buraschi, A. (2021). Gamma fragility. Working paper, University of St. Gallen. <a href="https://abarbon.com/papers/gamma-fragility">link</a>.</li>
+<li>Frey, R., &amp; Stremme, A. (1997). Market volatility and feedback effects from dynamic hedging. <i>Mathematical Finance</i>, 7(4), 351&ndash;374.</li>
+<li>Platen, E., &amp; Schweizer, M. (1998). On feedback effects from hedging derivatives. <i>Mathematical Finance</i>, 8(1), 67&ndash;84.</li>
+<li>Xu, M. (2023, September 8). Volatility Insights: Evaluating the market impact of SPX 0DTE options. Cboe. <a href="https://www.cboe.com/insights/posts/volatility-insights-evaluating-the-market-impact-of-spx-0-dte-options">link</a>.</li>
+<li>T&oacute;th, B., Lemp&eacute;ri&egrave;re, Y., Deremble, C., de Lataillade, J., Kockelkoren, J., &amp; Bouchaud, J.-P. (2011). Anomalous price impact and the critical nature of liquidity in financial markets. <i>Physical Review X</i>, 1, 021006.</li>
+<li>Grossman, S. J., &amp; Miller, M. H. (1988). Liquidity and market structure. <i>Journal of Finance</i>, 43(3), 617&ndash;633.</li>
+<li>Brunnermeier, M. K., &amp; Pedersen, L. H. (2005). Predatory trading. <i>Journal of Finance</i>, 60(4), 1825&ndash;1863.</li>
+<li>Sircar, K. R., &amp; Papanicolaou, G. (1998). General Black&ndash;Scholes models accounting for increased market volatility from hedging strategies. <i>Applied Mathematical Finance</i>, 5(1), 45&ndash;82.</li>
+<li>Dim, C., Eraker, B., &amp; Vilkov, G. (2024). 0DTEs: Trading, gamma risk and volatility propagation. SSRN Working Paper 4692190. <a href="https://www.researchgate.net/publication/377984312_0DTEs_Trading_Gamma_Risk_and_Volatility_Propagation">link</a>.</li>
+<li>Greenwood, R., &amp; Sammon, M. (2025). The disappearing index effect. <i>Journal of Finance</i>, 80(2), 657&ndash;698. <a href="https://www.nber.org/system/files/working_papers/w30748/w30748.pdf">NBER w30748</a>.</li>
+<li>Ivanov, I. T., &amp; Lenkey, S. L. (2018). Do leveraged ETFs really amplify late-day returns and volatility? <i>Journal of Financial Markets</i>, 41, 36&ndash;56. <a href="https://ideas.repec.org/a/eee/finmar/v41y2018icp36-56.html">link</a>.</li>
+<li>McLean, R. D., &amp; Pontiff, J. (2016). Does academic research destroy stock return predictability? <i>Journal of Finance</i>, 71(1), 5&ndash;32.</li>
+<li>Gao, L., Han, Y., Li, S. Z., &amp; Zhou, G. (2018). Market intraday momentum. <i>Journal of Financial Economics</i>, 129(2), 394&ndash;414.</li>
+</ol>
+</body>
+</html>

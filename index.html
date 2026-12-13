@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal Research — @negvol</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]});"></script>
+<style>
+  :root {
+    --ink: #111111;
+    --ink2: #383838;
+    --muted: #666666;
+    --line: #e4e4e4;
+    --accent: #23408f;
+    --accent-bg: #f3f6fc;
+    --bg: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); color: var(--ink); }
+  body {
+    font-family: Cambria, "Times New Roman", Georgia, serif;
+    font-size: 16px;
+    line-height: 1.5;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 40px 22px 64px;
+  }
+  header {
+    border-bottom: 1.5px solid var(--ink);
+    padding-bottom: 16px;
+    margin-bottom: 26px;
+  }
+  .top-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  h1 {
+    font-size: 28px;
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+  .repo-link {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 13px;
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .repo-link:hover { text-decoration: underline; }
+  .lead {
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 14.5px;
+  }
+  .toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+  }
+  .search {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 13.5px;
+    padding: 7px 11px;
+    border: 1px solid #d4d4d4;
+    border-radius: 5px;
+    width: 280px;
+    max-width: 100%;
+    color: var(--ink);
+  }
+  .search:focus { outline: none; border-color: var(--accent); }
+  .count {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .paper {
+    padding: 20px 0 22px;
+    border-bottom: 1px solid var(--line);
+  }
+  .paper:first-of-type { padding-top: 4px; }
+  .meta {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .meta-date { color: var(--ink2); font-weight: 500; }
+  .paper h2 {
+    font-size: 21px;
+    font-weight: 600;
+    margin: 0 0 4px;
+    line-height: 1.25;
+  }
+  .paper h2 a { color: var(--ink); text-decoration: none; }
+  .paper h2 a:hover { color: var(--accent); text-decoration: underline; }
+  .subtitle {
+    font-style: italic;
+    color: var(--ink2);
+    margin: 0 0 8px;
+    font-size: 15.5px;
+  }
+  .note {
+    margin: 0 0 12px;
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 13px;
+  }
+  .btn {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 4px;
+    border: 1px solid #cfd6e3;
+    background: #fafafa;
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .btn:hover { background: #f0f3f8; border-color: #b4c2dc; }
+  .btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+  .btn.primary:hover { background: #1a3273; }
+  .sz { font-weight: 400; opacity: 0.78; }
+  .link-muted {
+    color: var(--muted);
+    text-decoration: none;
+    margin-left: 4px;
+  }
+  .link-muted:hover { color: var(--accent); text-decoration: underline; }
+  details.abs {
+    margin-top: 12px;
+  }
+  details.abs summary {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 12.5px;
+    color: var(--accent);
+    cursor: pointer;
+    user-select: none;
+  }
+  details.abs p {
+    margin: 8px 0 6px;
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: var(--ink2);
+    text-align: justify;
+  }
+  .kw-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 8px;
+  }
+  .kw-chip {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 11.5px;
+    color: var(--muted);
+    background: #f5f5f5;
+    border: 1px solid #e6e6e6;
+    border-radius: 3px;
+    padding: 1px 6px;
+  }
+  .empty {
+    display: none;
+    padding: 28px 0;
+    color: var(--muted);
+    font-style: italic;
+  }
+  footer {
+    margin-top: 36px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 12.5px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  .katex { font-size: 1.0em; }
+</style>
+</head>
+<body>
+<header>
+  <div class="top-row">
+    <h1>Personal Research</h1>
+    <a class="repo-link" href="https://github.com/qwkw/Personal-Research">github.com/qwkw/Personal-Research &rarr;</a>
+  </div>
+  <p class="lead">Working papers by @negvol.</p>
+</header>
+
+<div class="toolbar">
+  <span class="count" id="paper-count">3 working papers &middot; Latest: 2026-11-18</span>
+  <input class="search" id="search" type="search" placeholder="Filter by title, topic, or keyword&hellip;" aria-label="Filter papers">
+</div>
+
+<main id="paper-list">
+<article class="paper" data-search="breadth instead of brilliance how several weak, uncorrelated strategies can pass a prop-firm evaluation as often as one strong one, and what that requires working paper. a theory and simulation study on a stylised 50k evaluation sheet. it uses measured correlations and contract sizes of cme futures from 2018–2022 (lab studies e91, e91b and e93), and tests no strategy&#x27;s edge. a futures prop-firm evaluation asks a trader to make a profit target before losing a drawdown, often within a time limit. we show that, once position size is chosen well, the pass rate depends on the strategy only through its sharpe ratio multiplied by the square root of the time available. two consequences follow. first, a basket of \(k\) strategies (&quot;legs&quot;) with sharpe \(s\) each and average pairwise correlation \(\rho\) passes exactly as often as a single strategy with sharpe \(s\sqrt{k/(1+(k-1)\rho)}\): breadth is a perfect substitute for brilliance, and also for time. second, correlation sets a ceiling of \(s/\sqrt\rho\) that no number of legs can pass. on a $3,000-target, $2,000-drawdown sheet with an end-of-day trailing floor and 120 sessions, one leg with an annual sharpe of 1 passes 0.46 of the time against 0.38 at zero edge. four independent sharpe-1 legs pass 0.67, as often as one sharpe-2 leg, and eight pass 0.81. at the average cross-group instrument correlation measured in e91 (\(\bar\rho=\)0.12), eight legs give 0.69. we then attack the equivalence. explicit simulations of baskets with fat-tailed and negatively skewed legs stay within 0.02 of the gaussian formula, and baskets of intermittent legs come within 0.02 of it from four legs on, because a sum of independent legs is closer to gaussian than any one of them. correlation that rises on stress days costs nothing beyond what it does to the full-sample sharpe, but a planner who measures correlation on calm days overstates the pass rate by up to 0.15. the binding problems lie elsewhere. on the 50k sheet the whole basket&#x27;s daily risk budget is about $250–300, so only micro and small contracts fit (e91b, e93). and breadth diversifies noise, not bias. if legs are kept because they cleared &quot;sharpe \(\ge 1\)&quot; on five years of development data, and each was the best of 20 configurations, a basket of eight that looks like a 0.90 pass is in truth worth 0.46 when one candidate in five is real, and 0.38 when none is. the arithmetic of diversification is as strong as advertised. the evidence it requires is \(k\) times harder to produce. proprietary trading evaluation diversification sharpe ratio breadth fundamental law of active management correlation drawdown selection bias">
+  <div class="meta"><span class="meta-date">Nov 2026</span> &middot; @negvol &middot; 7 figures</div>
+  <h2><a href="papers/diversification/">Breadth Instead of Brilliance</a></h2>
+  <p class="subtitle">How several weak, uncorrelated strategies can pass a prop-firm evaluation as often as one strong one, and what that requires</p>
+  <p class="note">Working paper. A theory and simulation study on a stylised 50K evaluation sheet. It uses measured correlations and contract sizes of CME futures from 2018–2022 (lab studies E91, E91b and E93), and tests no strategy&#x27;s edge.</p>
+  <div class="actions"><a class="btn primary" href="papers/diversification/">Read paper</a> <a class="btn" href="papers/diversification/diversification.pdf">PDF <span class="sz">(1.8 MB)</span></a> <a class="link-muted" href="https://github.com/qwkw/Personal-Research/tree/main/papers/diversification">GitHub</a></div>
+  <details class="abs"><summary>Abstract</summary><p>A futures prop-firm evaluation asks a trader to make a profit target before losing a drawdown, often within a time limit. We show that, once position size is chosen well, the pass rate depends on the strategy only through its Sharpe ratio multiplied by the square root of the time available. Two consequences follow. First, a basket of \(K\) strategies ("legs") with Sharpe \(s\) each and average pairwise correlation \(\rho\) passes exactly as often as a single strategy with Sharpe \(s\sqrt{K/(1+(K-1)\rho)}\): breadth is a perfect substitute for brilliance, and also for time. Second, correlation sets a ceiling of \(s/\sqrt\rho\) that no number of legs can pass. On a $3,000-target, $2,000-drawdown sheet with an end-of-day trailing floor and 120 sessions, one leg with an annual Sharpe of 1 passes 0.46 of the time against 0.38 at zero edge. Four independent Sharpe-1 legs pass 0.67, as often as one Sharpe-2 leg, and eight pass 0.81. At the average cross-group instrument correlation measured in E91 (\(\bar\rho=\)0.12), eight legs give 0.69. We then attack the equivalence. Explicit simulations of baskets with fat-tailed and negatively skewed legs stay within 0.02 of the Gaussian formula, and baskets of intermittent legs come within 0.02 of it from four legs on, because a sum of independent legs is closer to Gaussian than any one of them. Correlation that rises on stress days costs nothing beyond what it does to the full-sample Sharpe, but a planner who measures correlation on calm days overstates the pass rate by up to 0.15. The binding problems lie elsewhere. On the 50K sheet the whole basket's daily risk budget is about $250&ndash;300, so only micro and small contracts fit (E91b, E93). And breadth diversifies noise, not bias. If legs are kept because they cleared "Sharpe \(\ge 1\)" on five years of development data, and each was the best of 20 configurations, a basket of eight that looks like a 0.90 pass is in truth worth 0.46 when one candidate in five is real, and 0.38 when none is. The arithmetic of diversification is as strong as advertised. The evidence it requires is \(K\) times harder to produce.</p><div class="kw-row"><span class="kw-chip">proprietary trading</span><span class="kw-chip">evaluation</span><span class="kw-chip">diversification</span><span class="kw-chip">Sharpe ratio</span><span class="kw-chip">breadth</span><span class="kw-chip">fundamental law of active management</span><span class="kw-chip">correlation</span><span class="kw-chip">drawdown</span><span class="kw-chip">selection bias</span></div></details>
+</article>
+<article class="paper" data-search="pricing the prop-firm ticket pass rates, funded value and expected value when the strategy is held fixed working paper. a theory and simulation study on stylised rule sheets, with one test on real mnq overnight paths from 2018–2022 (section 7). industry pass-rate disclosures are used only to calibrate section 6.3. a futures prop-firm evaluation is a contingent claim. the trader pays a fee, receives a simulated account with a profit target and a drawdown floor, and, on passing, a funded account whose payouts are a share of profits with no liability for losses. we price this claim for a trader whose strategy is fixed (a given daily sharpe ratio per unit of size) and ask which choices other than the strategy move the pass rate and the expected value. two identities organise the answer. by wald&#x27;s identity, the pass rate equals \((\bar d+\mu\,\mathbb e[\tau])/(t+\bar d)\): an effective drawdown \(\bar d\) set by the floor rules, plus edge times time in the market. in the funded stage, expected payouts equal edge times expected life plus the drawdown surrendered at the end. hence at zero edge no strategy shape, win rate or reward:risk choice can lift the pass rate above \(d/(t+d)\), and no funded account pays more than the split times the drawdown on average. every lever works through \(\bar d\) or \(\mu\,\mathbb e[\tau]\). size is the main one: a trader without an edge should trade large in the evaluation (bold play), which raises the zero-edge pass rate under end-of-day trailing from 0.27 to 0.40; a trader with an edge should trade small in both stages. consistency rules remove most of the bold-play lever, and a daily profit stop recovers part of it. on a stylised one-time-fee sheet, a zero-edge ticket is worth $64 with one size throughout and $331 sized per stage, and the break-even daily sharpe is −0.028. inverting disclosed industry pass rates through the model gives an implied population edge of roughly −0.08 per day, which is how firms that sell positive-value tickets to a zero-edge trader still profit. on 1,215 real mnq overnight sessions, the brownian model matches pass rates to within about 0.04 except under consistency rules, where fat tails cost more. the overnight premium (a net daily sharpe of +0.049) is worth $247–$398 per ticket over a coin flip at one contract. sizing a coin flip per stage recovers $113–$196 of that without any edge, and at the 90% lower bound of the drift estimate the premium adds only $9–$18. proprietary trading evaluation barrier option drawdown gambler&#x27;s ruin bold play optional stopping expected value position sizing">
+  <div class="meta"><span class="meta-date">Oct 2026</span> &middot; @negvol &middot; 8 figures</div>
+  <h2><a href="papers/prop_pricing/">Pricing the Prop-Firm Ticket</a></h2>
+  <p class="subtitle">Pass rates, funded value and expected value when the strategy is held fixed</p>
+  <p class="note">Working paper. A theory and simulation study on stylised rule sheets, with one test on real MNQ overnight paths from 2018–2022 (Section 7). Industry pass-rate disclosures are used only to calibrate Section 6.3.</p>
+  <div class="actions"><a class="btn primary" href="papers/prop_pricing/">Read paper</a> <a class="btn" href="papers/prop_pricing/prop_pricing.pdf">PDF <span class="sz">(2.0 MB)</span></a> <a class="link-muted" href="https://github.com/qwkw/Personal-Research/tree/main/papers/prop_pricing">GitHub</a></div>
+  <details class="abs"><summary>Abstract</summary><p>A futures prop-firm evaluation is a contingent claim. The trader pays a fee, receives a simulated account with a profit target and a drawdown floor, and, on passing, a funded account whose payouts are a share of profits with no liability for losses. We price this claim for a trader whose strategy is fixed (a given daily Sharpe ratio per unit of size) and ask which choices other than the strategy move the pass rate and the expected value. Two identities organise the answer. By Wald's identity, the pass rate equals \((\bar d+\mu\,\mathbb E[\tau])/(T+\bar d)\): an <i>effective drawdown</i> \(\bar d\) set by the floor rules, plus edge times time in the market. In the funded stage, expected payouts equal edge times expected life plus the drawdown surrendered at the end. Hence at zero edge no strategy shape, win rate or reward:risk choice can lift the pass rate above \(D/(T+D)\), and no funded account pays more than the split times the drawdown on average. Every lever works through \(\bar d\) or \(\mu\,\mathbb E[\tau]\). Size is the main one: a trader without an edge should trade large in the evaluation (bold play), which raises the zero-edge pass rate under end-of-day trailing from 0.27 to 0.40; a trader with an edge should trade small in both stages. Consistency rules remove most of the bold-play lever, and a daily profit stop recovers part of it. On a stylised one-time-fee sheet, a zero-edge ticket is worth $64 with one size throughout and $331 sized per stage, and the break-even daily Sharpe is &minus;0.028. Inverting disclosed industry pass rates through the model gives an implied population edge of roughly &minus;0.08 per day, which is how firms that sell positive-value tickets to a zero-edge trader still profit. On 1,215 real MNQ overnight sessions, the Brownian model matches pass rates to within about 0.04 except under consistency rules, where fat tails cost more. The overnight premium (a net daily Sharpe of +0.049) is worth $247&ndash;$398 per ticket over a coin flip at one contract. Sizing a coin flip per stage recovers $113&ndash;$196 of that without any edge, and at the 90% lower bound of the drift estimate the premium adds only $9&ndash;$18.</p><div class="kw-row"><span class="kw-chip">proprietary trading</span><span class="kw-chip">evaluation</span><span class="kw-chip">barrier option</span><span class="kw-chip">drawdown</span><span class="kw-chip">gambler&#x27;s ruin</span><span class="kw-chip">bold play</span><span class="kw-chip">optional stopping</span><span class="kw-chip">expected value</span><span class="kw-chip">position sizing</span></div></details>
+</article>
+<article class="paper" data-search="gamma walls have no directional insight dealer hedging flow tells you how price behaves near a strike, not which way it goes next working paper. a theory and simulation study: no market data is used. options analytics publish &quot;call walls&quot; and &quot;put walls&quot; (the strikes with the most open interest or dealer gamma) and read them as direction: price should turn down at a call wall and up at a put wall. we argue that gamma walls carry no directional insight that a trader can use. the argument starts from the mechanics of delta hedging. hedging on gamma changes the second moment of price, damping or amplifying moves near a strike. it leaves the first moment untouched. with prompt hedging, price remains a martingale through a wall: the odds of leaving up or down stay at one half, and a touch carries no expected move. the only drift hedging produces comes from charm net of a convexity term that nearly cancels it. its sign depends on the dealer&#x27;s side and on implied minus realized variance, and the wall shows neither. the one first-moment effect that survives is the dealer&#x27;s delayed re-hedge of the move that made the touch. that effect is public, uninformed, gone within minutes, and can be pre-empted by faster traders. we simulate 40,000 sessions per configuration under three price-impact models. at the dealer gamma implied by cboe&#x27;s measured 0dte positioning, a touch of a long-gamma call wall is followed by under one e-mini tick of expected move, and the odds of a lower price peak at 0.53 and return to 0.50 within about ten minutes. no fade rule clears a 0.5-point round-trip cost. adding gamma-regime context does not change this. what walls do forecast is volatility and pinning. a literature review finds that every documented hedging effect is of that kind, and that comparable predictable flows have been competed away. gamma exposure dealer hedging open interest direction support and resistance pinning 0dte price impact">
+  <div class="meta"><span class="meta-date">Oct 2026</span> &middot; @negvol &middot; 7 figures</div>
+  <h2><a href="papers/gamma_walls/">Gamma Walls Have No Directional Insight</a></h2>
+  <p class="subtitle">Dealer hedging flow tells you how price behaves near a strike, not which way it goes next</p>
+  <p class="note">Working paper. A theory and simulation study: no market data is used.</p>
+  <div class="actions"><a class="btn primary" href="papers/gamma_walls/">Read paper</a> <a class="btn" href="papers/gamma_walls/gamma_walls.pdf">PDF <span class="sz">(1.6 MB)</span></a> <a class="link-muted" href="https://github.com/qwkw/Personal-Research/tree/main/papers/gamma_walls">GitHub</a></div>
+  <details class="abs"><summary>Abstract</summary><p>Options analytics publish "call walls" and "put walls" (the strikes with the most open interest or dealer gamma) and read them as direction: price should turn down at a call wall and up at a put wall. We argue that gamma walls carry no directional insight that a trader can use. The argument starts from the mechanics of delta hedging. Hedging on gamma changes the <i>second</i> moment of price, damping or amplifying moves near a strike. It leaves the <i>first</i> moment untouched. With prompt hedging, price remains a martingale through a wall: the odds of leaving up or down stay at one half, and a touch carries no expected move. The only drift hedging produces comes from charm net of a convexity term that nearly cancels it. Its sign depends on the dealer's side and on implied minus realized variance, and the wall shows neither. The one first-moment effect that survives is the dealer's delayed re-hedge of the move that made the touch. That effect is public, uninformed, gone within minutes, and can be pre-empted by faster traders. We simulate 40,000 sessions per configuration under three price-impact models. At the dealer gamma implied by Cboe's measured 0DTE positioning, a touch of a long-gamma call wall is followed by under one E-mini tick of expected move, and the odds of a lower price peak at 0.53 and return to 0.50 within about ten minutes. No fade rule clears a 0.5-point round-trip cost. Adding gamma-regime context does not change this. What walls do forecast is volatility and pinning. A literature review finds that every documented hedging effect is of that kind, and that comparable predictable flows have been competed away.</p><div class="kw-row"><span class="kw-chip">gamma exposure</span><span class="kw-chip">dealer hedging</span><span class="kw-chip">open interest</span><span class="kw-chip">direction</span><span class="kw-chip">support and resistance</span><span class="kw-chip">pinning</span><span class="kw-chip">0DTE</span><span class="kw-chip">price impact</span></div></details>
+</article>
+<p class="empty" id="empty-msg">No papers match that filter.</p>
+</main>
+
+<footer>
+  <span>@negvol &middot; Personal Research</span>
+  <span><a href="https://github.com/qwkw/Personal-Research">Repository</a></span>
+</footer>
+
+<script>
+(function() {
+  var input = document.getElementById('search');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.paper'));
+  var empty = document.getElementById('empty-msg');
+  var count = document.getElementById('paper-count');
+  var total = cards.length;
+  var baseText = count.textContent;
+  input.addEventListener('input', function() {
+    var q = input.value.trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(el) {
+      var hit = !q || el.getAttribute('data-search').indexOf(q) !== -1;
+      el.style.display = hit ? '' : 'none';
+      if (hit) shown++;
+    });
+    empty.style.display = shown === 0 ? 'block' : 'none';
+    count.textContent = q ? (shown + ' of ' + total + ' papers') : baseText;
+  });
+})();
+</script>
+</body>
+</html>

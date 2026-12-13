@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pricing the Prop-Firm Ticket</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]});"></script>
+<style>
+  @page { size: A4; margin: 22mm 22mm 24mm 22mm; }
+  html { background: #fff; }
+  body { font-family: Cambria, "Times New Roman", Georgia, serif; font-size: 10.6pt; line-height: 1.42;
+         color: #111; max-width: 166mm; margin: 0 auto; text-align: justify; hyphens: auto; }
+  h1 { font-size: 19pt; line-height: 1.2; text-align: center; margin: 0 0 4pt; font-weight: 600; }
+  .subtitle { text-align: center; font-size: 11.5pt; font-style: italic; margin: 0 0 8pt; color: #333; }
+  .byline { text-align: center; font-size: 11pt; margin: 0 0 4pt; letter-spacing: .02em; }
+  .note { text-align: center; font-size: 8.8pt; color: #555; margin: 0 0 14pt; }
+  .abstract { margin: 0 8mm 14pt; font-size: 9.8pt; }
+  .abstract h2 { text-align: center; font-size: 10.5pt; margin: 0 0 4pt; text-transform: uppercase; letter-spacing: .08em; }
+  .kw { font-size: 9pt; margin-top: 6pt; }
+  h2 { font-size: 12.5pt; margin: 16pt 0 5pt; font-weight: 600; }
+  h3 { font-size: 10.8pt; margin: 11pt 0 3pt; font-weight: 600; font-style: italic; }
+  p { margin: 0 0 6pt; }
+  figure { margin: 10pt 0 12pt; page-break-inside: avoid; break-inside: avoid; }
+  figure img { width: 90%; display: block; margin: 0 auto; }
+  figcaption { font-size: 8.9pt; line-height: 1.35; margin-top: 4pt; color: #222; }
+  figcaption b { font-weight: 600; }
+  .prop { margin: 8pt 0; padding: 6pt 9pt; border-left: 2.5pt solid #3b5ba5; background: #f6f7fa; page-break-inside: avoid; }
+  .prop b:first-child { font-variant: small-caps; }
+  table { border-collapse: collapse; margin: 8pt auto 4pt; font-size: 9pt; page-break-inside: avoid; }
+  th, td { padding: 2.5pt 8pt; text-align: right; }
+  th { border-bottom: .8pt solid #111; font-weight: 600; }
+  thead tr:first-child th { border-top: 1.2pt solid #111; }
+  tbody tr:last-child td { border-bottom: 1.2pt solid #111; }
+  td:first-child, th:first-child { text-align: left; }
+  td.l, th.l { text-align: left; }
+  .tcap { font-size: 8.9pt; text-align: center; margin: 10pt 0 2pt; }
+  .tnote { font-size: 8.4pt; color: #333; margin: 2pt 6mm 10pt; }
+  .pos { color: #1e6e50; } .neg { color: #b03a2e; }
+  ol.refs { font-size: 8.9pt; padding-left: 16pt; } ol.refs li { margin-bottom: 3pt; text-align: left; }
+  a { color: #23408f; text-decoration: none; }
+  .katex { font-size: 1.02em; }
+  .katex-display { margin: 6pt 0; }
+  .eq { display: flex; align-items: center; } .eq > div { flex: 1; } .eq .n { flex: 0 0 26pt; text-align: right; font-size: 9.6pt; }
+</style>
+</head>
+<body>
+
+<h1>Pricing the Prop-Firm Ticket</h1>
+<p class="subtitle">Pass rates, funded value and expected value when the strategy is held fixed</p>
+<p class="byline">@negvol · 2026</p>
+<p class="note">Working paper. A theory and simulation study on stylised rule sheets, with one test on real MNQ overnight paths from 2018&ndash;2022 (Section 7). Industry pass-rate disclosures are used only to calibrate Section 6.3.</p>
+
+<div class="abstract">
+<h2>Abstract</h2>
+<p>A futures prop-firm evaluation is a contingent claim. The trader pays a fee, receives a simulated account with a profit target and a drawdown floor, and, on passing, a funded account whose payouts are a share of profits with no liability for losses. We price this claim for a trader whose strategy is fixed (a given daily Sharpe ratio per unit of size) and ask which choices other than the strategy move the pass rate and the expected value. Two identities organise the answer. By Wald's identity, the pass rate equals \((\bar d+\mu\,\mathbb E[\tau])/(T+\bar d)\): an <i>effective drawdown</i> \(\bar d\) set by the floor rules, plus edge times time in the market. In the funded stage, expected payouts equal edge times expected life plus the drawdown surrendered at the end. Hence at zero edge no strategy shape, win rate or reward:risk choice can lift the pass rate above \(D/(T+D)\), and no funded account pays more than the split times the drawdown on average. Every lever works through \(\bar d\) or \(\mu\,\mathbb E[\tau]\). Size is the main one: a trader without an edge should trade large in the evaluation (bold play), which raises the zero-edge pass rate under end-of-day trailing from 0.27 to 0.40; a trader with an edge should trade small in both stages. Consistency rules remove most of the bold-play lever, and a daily profit stop recovers part of it. On a stylised one-time-fee sheet, a zero-edge ticket is worth $64 with one size throughout and $331 sized per stage, and the break-even daily Sharpe is &minus;0.028. Inverting disclosed industry pass rates through the model gives an implied population edge of roughly &minus;0.08 per day, which is how firms that sell positive-value tickets to a zero-edge trader still profit. On 1,215 real MNQ overnight sessions, the Brownian model matches pass rates to within about 0.04 except under consistency rules, where fat tails cost more. The overnight premium (a net daily Sharpe of +0.049) is worth $247&ndash;$398 per ticket over a coin flip at one contract. Sizing a coin flip per stage recovers $113&ndash;$196 of that without any edge, and at the 90% lower bound of the drift estimate the premium adds only $9&ndash;$18.</p>
+<p class="kw"><b>Keywords:</b> proprietary trading, evaluation, barrier option, drawdown, gambler's ruin, bold play, optional stopping, expected value, position sizing</p>
+</div>
+
+<h2>1&nbsp;&nbsp;Introduction</h2>
+<p>Retail futures prop firms sell evaluations. A trader pays a fee, often $100&ndash;$200 once or about $50 a month, for a simulated $50,000 account. If the account gains a profit target (typically $3,000) before falling to a floor (typically $2,000 below its starting or peak value), the trader is "funded": they trade a second simulated account, and the firm pays them most of the profits they withdraw. Losses in either account cost the trader nothing beyond the fees. Industry disclosures put the share of evaluations passed at 15&ndash;17% and the share of buyers who are ever paid at about 7% [1, 2].</p>
+<p>Two questions recur among traders. <i>Is a given evaluation worth its price?</i> And <i>can the odds of passing be changed without changing the strategy</i>, by sizing, by trade management such as reward:risk, or by the choice of firm? This paper answers both with one framework.</p>
+<p>The framework treats the ticket as a contingent claim on the trader's P&amp;L process. The claim has two barriers in the evaluation and a barrier plus withdrawal rules in the funded stage. Classical results then apply directly: the gambler's ruin and optional stopping [3, 4], drawdown-before-rally formulas for Brownian motion [5, 6, 15], drawdown-constrained investment [14], and the theory of reaching a goal with the highest probability, where bold play is optimal in an unfavourable game and timid play in a favourable one [7, 8]. The funded account is a convex payoff with limited liability, like an option-based compensation contract or a high-water-mark fee [9&ndash;11].</p>
+<p>We make five contributions. (i) We show that the pass rate decomposes exactly into a geometric term set by the floor rules and an edge-times-duration term (Proposition 1). Reward:risk, win rate and the shape of the trade distribution do not enter, except through costs and through how the trailing floor ratchets. (ii) We show that the funded stage obeys a conservation law: at zero edge the trader's payouts equal the drawdown the account surrenders (Proposition 3), which bounds the value of any ticket. (iii) We map every lever available to a trader who keeps their strategy into those two terms, and measure each by simulation on stylised rule sheets (Sections 4&ndash;5). (iv) We price stylised tickets, derive the stage-by-stage sizing that maximises expected value, and invert published pass rates into an implied population edge (Section 6). (v) We test the theory on real fat-tailed overnight futures paths, comparing the overnight premium with a coin flip, and measure what a small, uncertain edge is worth inside a ticket next to what sizing is worth without one (Section 7).</p>
+<p>The scope is deliberate. Rule sheets differ between firms and change often, so we use stylised sheets that share the common structure, not any named firm's terms. Funded accounts are assumed simulated, so the ticket is zero-sum between trader and firm. Sections 3&ndash;6 model the trader's P&amp;L as a diffusion with a constant Sharpe ratio. Section 7 checks that model against real paths, and Section 8 discusses what it leaves out.</p>
+
+<h2>2&nbsp;&nbsp;The ticket as a contingent claim</h2>
+<h3>2.1&nbsp;&nbsp;Rules</h3>
+<p>An <b>evaluation</b> starts at balance 0 (relative to the nominal $50,000) with target \(T\) and drawdown \(D\). The floor \(F_t\) liquidates the account in real time. It is <i>static</i> (\(F_t=-D\)), <i>end-of-day (EOD) trailing</i> (\(F_t=\min(M^{\text{close}}_t-D,\,0)\), where \(M^{\text{close}}\) is the highest closing balance so far), or <i>intraday trailing</i> (the same with the running intraday maximum). Both trailing floors stop at the starting balance, as is common. Optional rules are a <i>consistency</i> rule (the best day must be below a share \(c\) of total profit; we model the common form in which a breach raises the target to best day \(/\,c\) rather than failing the account), a soft <i>daily loss limit</i>, a minimum number of days, and a fee \(F\) charged once or monthly. A passed trader may owe an <i>activation fee</i> \(A\).</p>
+<p>A <b>funded account</b> starts at 0 with an EOD-trailing floor \(D\) below the closing peak that locks at a small positive level \(\ell\). Once the balance exceeds a <i>buffer</i> \(B\) by at least a minimum \(m\), the trader may withdraw everything above \(B\) and keeps a share \(\varsigma\) of it. Our base funded sheet uses \(D=\$2{,}000\), \(\ell=\$100\), \(B=\$2{,}100\), \(m=\$500\), \(\varsigma=0.9\), daily withdrawals and a 250-trading-day horizon, the common structure of one-time-fee 50K plans in October 2026.</p>
+<h3>2.2&nbsp;&nbsp;Value</h3>
+<p>Let \(P\) be the pass probability, \(\mathbb E[\text{fees}]\) the expected evaluation fees, and \(V_f\) the expected value of the trader's share of funded payouts. The ticket's value to the trader is</p>
+<div class="eq"><div>$$V \;=\; -\,\mathbb E[\text{fees}] \;+\; P\,\big(V_f - A\big),\qquad V_f=\varsigma\,\mathbb E[W],$$</div><span class="n">(1)</span></div>
+<p>where \(W\) is total gross withdrawals. With simulated funded accounts the firm's cost is exactly what it pays, so the firm's expected margin per ticket sold is \(-V\) before its operating costs. "Pricing a prop firm" is therefore the same problem as valuing its ticket. The <i>fair fee</i> for a one-time-fee sheet is the \(F\) that makes \(V=0\), namely \(P\,(V_f-A)\).</p>
+<h3>2.3&nbsp;&nbsp;The strategy held fixed</h3>
+<p>We model the trader's P&amp;L per unit of size as a Brownian motion with drift. A strategy is summarised by its <b>daily Sharpe ratio net of costs</b>, \(s=\mu_1/\sigma_1\); \(s\sqrt{252}\approx15.9\,s\) is the annual Sharpe ratio. Size is chosen by the trader and measured by the dimensionless <b>risk ratio</b></p>
+<div class="eq"><div>$$\rho \;=\; \frac{\text{daily P\&L standard deviation}}{D}.$$</div><span class="n">(2)</span></div>
+<p>A trader at \(\rho=0.25\) on a $2,000 drawdown has a daily P&amp;L standard deviation of $500. Drift per day is \(\mu=s\rho\) in units of \(D\). "Changing the odds without changing the strategy" means changing \(\rho\) (by stage, over time, or by instrument), the stopping and daily-stop rules, the rule sheet, or the instrument's cost per unit of risk, with \(s\) held fixed.</p>
+
+<h2>3&nbsp;&nbsp;What sets the pass rate</h2>
+<h3>3.1&nbsp;&nbsp;An exact decomposition</h3>
+<div class="prop"><b>Proposition 1 (pass-rate decomposition).</b> Let the balance be \(X_t=\mu t+\sigma B_t\) on the time the trader is in the market, liquidated at the floor and closed at the target, and let \(\tau\) be the exit time with \(\mathbb E[\tau]<\infty\). Define the effective drawdown \(\bar d=-\mathbb E[F_\tau\mid\text{fail}]\in[0,D]\), the average depth of the floor when the account fails. Then
+$$P \;=\; \frac{\bar d+\mu\,\mathbb E[\tau]}{T+\bar d}.$$</div>
+<p><i>Proof.</i> Wald's identity gives \(\mathbb E[X_\tau]=\mu\,\mathbb E[\tau]\). On a pass \(X_\tau=T\); on a fail \(X_\tau=F_\tau\). So \(PT-(1-P)\bar d=\mu\,\mathbb E[\tau]\); rearrange. \(\square\)</p>
+<p>The identity holds for any adapted sizing, any daily stops and any bracket geometry, because none of them change the fact that \(X\) minus its drift is a martingale. It splits every lever into two channels:</p>
+<ol>
+<li><b>Geometry,</b> \(\bar d\). A static floor gives \(\bar d=D\). A trailing floor that has ratcheted up before failure gives \(\bar d&lt;D\), and the pass rate falls. Rules and behaviour that cause more ratcheting lower \(\bar d\).</li>
+<li><b>Edge times duration,</b> \(\mu\,\mathbb E[\tau]\). With a negative net edge, every day in the market subtracts; with a positive edge, every day adds. Size changes \(\mathbb E[\tau]\) roughly as \(1/\rho^2\) and \(\mu\) as \(\rho\), so the product scales as \(s/\rho\).</li>
+</ol>
+<div class="prop"><b>Corollary 1 (no free pass rate).</b> At zero edge, \(P=\bar d/(T+\bar d)\le D/(T+D)\) for any strategy, sizing, reward:risk, win rate or trade-management rule. On a static floor the bound is attained exactly. With \(T=1.5D\) it is 0.40.</div>
+<h3>3.2&nbsp;&nbsp;Trailing floors</h3>
+<div class="prop"><b>Proposition 2 (intraday trailing, closed form).</b> For a continuously monitored trailing floor that locks at the start, with \(T\ge D\) and \(\theta=2\mu/\sigma^2\),
+$$P \;=\; \exp\!\Big(-\frac{\theta D}{e^{\theta D}-1}\Big)\cdot\frac{1-e^{-\theta D}}{1-e^{-\theta T}}\;\xrightarrow{\;\theta\to0\;}\;\frac{1}{e}\cdot\frac{D}{T}.$$</div>
+<p>The first factor is the probability that the running maximum gains \(D\) before a drawdown of \(D\) [5, 6]; at that point the floor locks at the start. The second is the static ruin probability from \(D\) to \(T\) with the floor at 0. With \(T=1.5D\) the zero-edge value is \(0.245\), against \(0.40\) for a static floor. The pass rate under intraday trailing does not depend on size at zero edge, because Brownian motion has no scale. An EOD-trailing floor lies between the two: it ratchets only on closing balances, so a trader whose daily moves are large relative to \(D\) behaves as if the floor were static within each day.</p>
+<h3>3.3&nbsp;&nbsp;Reward:risk and win rate</h3>
+<p>A trade bracket with target \(a\) and stop \(b\) on a zero-edge price wins with probability \(b/(a+b)\). A small target therefore buys a high win rate, and is often believed to buy a high pass rate. Corollary 1 says it cannot. Figure 2 confirms this: as the win rate runs from 80% to 20% on a static floor, the cost-free pass rate moves only from 0.42 to 0.37. The small residual comes from overshoot, since a large winner can land past the target, where the excess is wasted. Costs reverse the ranking. The number of trades needed to reach a barrier is about \(TD/(ab)\), the barrier product over the per-trade variance \(ab\), so a small target multiplies the number of trades and the costs paid. At $10 per trade the pass rate falls to 0.15 at reward:risk 0.25, against 0.35 at 4. Many small wins with a rare large loss do not make passing more reliable. The large losses are rare per trade, but over the 162 trades a 0.25 reward:risk evaluation takes, they are certain.</p>
+
+<figure>
+<img src="figs/f1_geometry.png" alt="Figure 1">
+<figcaption><b>Figure 1. Floor geometry at zero edge.</b> (a, top) Pass probability against size \(\rho\) for a static, an EOD-trailing and an intraday-trailing floor, \(T=1.5D\). Reference lines: the static value \(D/(T+D)\) and the intraday-trailing limit \(D/(eT)\) of Proposition 2. (b, bottom) Mean trading days used, with evaluations capped at 252 days. At the smallest sizes the cap binds and unresolved evaluations count as fails, which pulls every curve down on the left. The slight rise of the intraday-trailing curve at large \(\rho\) is grid resolution: the bridge correction does not capture the floor ratcheting within a step. Each point is 20,000 simulated evaluations, 32 intraday steps per day with a Brownian-bridge correction for crossings between steps.</figcaption>
+</figure>
+
+<figure>
+<img src="figs/f2_reward_risk.png" alt="Figure 2">
+<figcaption><b>Figure 2. Reward:risk does not move the pass rate; costs do.</b> Zero-edge bracket trades with the stop fixed at $400 and the target varied, so the win rate runs from 80% (reward:risk 0.25) to 20% (reward:risk 4). (a, top) Static floor. (b, bottom) Trailing floor marked after each trade, locking at the start. Costs per round trip as labelled. \(D=\$2{,}000\), \(T=\$3{,}000\), 40,000 runs per point.</figcaption>
+</figure>
+
+<h2>4&nbsp;&nbsp;Levers that leave the strategy unchanged</h2>
+<h3>4.1&nbsp;&nbsp;Size: bold play and timid play</h3>
+<p>Proposition 1 says how size should be chosen. If net edge is negative, \(\mu\,\mathbb E[\tau]<0\), and the fastest way to the barrier minimises the damage. This is Dubins and Savage's bold play in an unfavourable game [7]. If net edge is positive, the slowest way maximises the gain, and the pass rate tends to one as size tends to zero, limited only by the time available and the fees it costs. This is timid play, as in Browne's analysis of reaching a goal [8]. Under a trailing floor there is a second, geometric reason to be bold: large daily moves reach the target or the floor before the floor has ratcheted, so \(\bar d\) rises toward \(D\).</p>
+<p>Figure 3 shows both effects on an EOD-trailing sheet. At zero edge the pass rate rises from 0.27 at \(\rho=\)0.12 (the smallest size that resolves within the 252-day cap) to 0.28 at \(\rho=0.25\) and 0.40 at \(\rho=2\). The effective drawdown \(\bar d\) rises from 0.55 to 0.98 times \(D\). At \(s=-0.10\) (an annual Sharpe of \(-1.6\), typical of an active retail trader after costs), the pass rate is 0.05 at \(\rho=\)0.12 and 0.37 at \(\rho=2\). At \(s=+0.10\) the curve is U-shaped. It peaks at 0.71 at \(\rho=0.08\), below which the 252-day cap binds, falls to 0.46 at \(\rho=0.25\), and recovers to 0.43 at \(\rho=2\), where bold play restores the static geometry. Timid play is slow: passers at \(\rho=0.12\) need 71 trading days on average. Bold play wins outright whenever the net edge is zero or negative. A trader who is unsure of their edge should therefore not size the evaluation on its own: as Section 6 shows, the answer depends on fees and on the value of the funded account that follows.</p>
+<p>In practice the bold end is capped by the firm's contract limit, typically three to five minis or 30&ndash;50 micros on a 50K account. Whether \(\rho=2\) is reachable depends on the strategy's risk per contract.</p>
+
+<figure>
+<img src="figs/f3_size_edge.png" alt="Figure 3">
+<figcaption><b>Figure 3. Size against edge, EOD-trailing floor.</b> (a, top) Pass probability against size for daily Sharpe ratios \(s\) from \(-0.15\) to \(+0.15\) net of costs. Dashed lines give the closed form of Proposition 2 (intraday trailing) at \(s=\pm0.10\) for comparison. (b, bottom) Mean days to pass among passers. Evaluations unresolved after 252 trading days count as fails. 20,000 evaluations per point.</figcaption>
+</figure>
+
+<h3>4.2&nbsp;&nbsp;The rule sheet: choosing \(\bar d\)</h3>
+<p>Choosing a firm is choosing \(\bar d\). At \(\rho=0.25\) and zero edge, a static floor passes 0.40, an EOD-trailing floor 0.28 and an intraday-trailing floor 0.25 (Figure 1). The static floor is worth about 15 more passes per hundred evaluations than intraday trailing, at the same strategy and size. For the same reason, a static floor gives no reason to size up at zero edge, while EOD trailing does.</p>
+
+<h3>4.3&nbsp;&nbsp;Consistency rules and the daily profit stop</h3>
+<p>Firms counter bold play with consistency rules. If the best day must be below a share \(c\) of total profit, an evaluation needs at least \(1/c\) winning days, so a large trader cannot finish in one day, and the floor ratchets in between. Figure 4 shows the effect. At zero edge and \(\rho=2\), the pass rate is 0.40 with no rule, 0.18 with a 50% rule and 0.06 with a 30% rule.</p>
+<p>The rule constrains outcomes, not strategy, so it invites a trade-management response: stop trading for the day once the day's profit reaches \(0.9\,cT\). This keeps the best day under the cap and removes the target increase. It recovers part of the loss: 0.28 with the 50% rule and 0.19 with the 30% rule at \(\rho=2\). By Proposition 1, the daily stop does not create value at zero edge. It works by stopping winning days before they raise the target.</p>
+<p>A soft daily loss limit at \(0.5D\) does nothing to the zero-edge pass rate (0.31 without it, 0.31 with it, at \(\rho=0.5\)). It cuts losing days short, but the floor ratchets only on winning closes, so \(\bar d\) is unchanged.</p>
+
+<figure>
+<img src="figs/f4_consistency.png" alt="Figure 4">
+<figcaption><b>Figure 4. Consistency rules.</b> Pass probability under an EOD-trailing floor with no consistency rule, a 50% rule and a 30% rule. A breach raises the target to best day \(/\,c\). Dashed lines add a daily profit stop at \(0.9\,cT\). (a, top) Zero edge. (b, bottom) \(s=+0.05\). 20,000 evaluations per point.</figcaption>
+</figure>
+
+<h3>4.4&nbsp;&nbsp;Cost per unit of risk</h3>
+<p>The net Sharpe ratio \(s\) depends on how the strategy is implemented, even when its signals do not change. Micro contracts carry a tenth of the risk of a mini but more than a tenth of the commission. Table 2 gives the drag, in daily Sharpe units, for a strategy that makes four round trips a day with a daily P&amp;L standard deviation of $1,000 per mini of exposure (\(\rho=0.5\)). Slippage of one tick per side costs the same per unit of risk in both, \(0.040\) in these units. Commission alone costs about \(0.034\) more on micros on equity indices, about half an annual Sharpe point. Against the edges in Figure 3 this is large. Once a strategy's size reaches one mini, trading minis is worth more than any sizing rule in this paper. Below one mini, micros are the only way to reach a small \(\rho\), and their cost should be counted in \(s\).</p>
+
+<p class="tcap"><b>Table 2.</b> Commission drag per unit of risk, mini against ten micros (round-trip commissions from one firm's published schedule, October 2026)</p>
+<table>
+<thead><tr><th class="l">Contract pair</th><th>Mini RT ($)</th><th>Micro RT ($)</th><th>10 micros / mini</th><th>Drag, mini (s/day)</th><th>Drag, 10 micros (s/day)</th><th>Difference</th></tr></thead>
+<tbody>
+<tr><td class="l">ES / MES</td><td>3.78</td><td>1.22</td><td>12.20</td><td>0.015</td><td>0.049</td><td>0.034</td></tr>
+<tr><td class="l">NQ / MNQ</td><td>3.78</td><td>1.22</td><td>12.20</td><td>0.015</td><td>0.049</td><td>0.034</td></tr>
+<tr><td class="l">CL / MCL</td><td>4.02</td><td>1.92</td><td>19.20</td><td>0.016</td><td>0.077</td><td>0.061</td></tr>
+<tr><td class="l">GC / MGC</td><td>4.32</td><td>1.92</td><td>19.20</td><td>0.017</td><td>0.077</td><td>0.060</td></tr>
+</tbody></table>
+<p class="tnote">Drag = 4 round trips \(\times\) commission per mini of exposure \(/\) $1,000 daily standard deviation. Multiply by 15.9 for annual Sharpe units.</p>
+
+<h3>4.5&nbsp;&nbsp;What does not work</h3>
+<p><b>Holding contracts fixed.</b> \(\rho\) is measured in risk, not contracts. A fixed contract count in a high-volatility week is a larger \(\rho\) than in a quiet one. Scaling contracts to a volatility forecast holds \(\rho\) at the intended value, so that the sizing of Section 6 is the one actually traded.</p>
+<p><b>Hedged pairs.</b> Running two evaluations in opposite directions is a zero-sum transfer between the accounts. Since \(T>D\) on every common sheet, the losing leg fails first and the winner finishes unhedged. The pair is worth no more than buying a second ticket after the first fails, and most firms' terms prohibit it.</p>
+<p><b>Copies.</b> Several accounts trading the same signals have perfectly correlated outcomes. Expected value scales with the number of accounts, but the chance that all fail does not fall. Only accounts with independent P&amp;L reduce the variance of the total.</p>
+
+<h2>5&nbsp;&nbsp;The funded stage</h2>
+<div class="prop"><b>Proposition 3 (conservation of payouts).</b> Let \(\tau\) be the end of the funded account (liquidation or the horizon) and \(W\) total withdrawals. Then
+$$\mathbb E[W] \;=\; \mu\,\mathbb E[\tau] \;-\; \mathbb E[X_\tau].$$
+At zero edge, expected withdrawals equal the expected balance surrendered at the end. Because the floor never lies below \(-D\), \(\mathbb E[W]\le D\), and the trader's expected payouts are at most \(\varsigma D\) ($1,800 here), for any sizing or withdrawal policy.</div>
+<p><i>Proof.</i> \(X_t+W_t-\mu t\) is a martingale; apply optional stopping. \(\square\)</p>
+<p>This is why a funded account is valuable even without an edge: it is a long option whose premium has already been paid. Figure 5 shows the trader's expected payouts on the base funded sheet. At zero edge they are $77 at \(\rho_f=0.05\), $719 at \(0.25\) and $1,180 at \(2\). The conservation law holds in the simulation: over a 4,000-day horizon at \(\rho_f=0.25\), mean withdrawals are 0.402 \(D\) against 0.396 \(D\) of surrendered balance.</p>
+<p>With an edge, Proposition 3 says payouts are edge times life. Life falls roughly as \(1/\rho_f^2\) while the edge per day rises as \(\rho_f\), so the product falls as size grows, until the horizon binds. The optimum is therefore small: at \(s=+0.05\) the best funded size on our grid is \(\rho_f=\)0.12, worth $1,453, against $1,194 at \(\rho_f=0.25\). At negative edge the opposite holds, and the best funded play at \(s=-0.05\) is \(\rho_f=\)2, worth $1,081. At zero edge, larger is also better here, but only because of the horizon: a small account does not spend its drawdown within 250 days, so it is worth $77 at \(\rho_f=0.05\) against $1,180 at \(\rho_f=2\) and the bound of $1,800. At zero edge the withdrawal policy does not matter over a long horizon, by the same identity. It matters only through horizons, caps on each payout and rules that end the account after a number of payouts.</p>
+
+<figure>
+<img src="figs/f5_funded.png" alt="Figure 5">
+<figcaption><b>Figure 5. Value of a funded account.</b> (a, top) The trader's expected payouts after the 90% split, against funded size \(\rho_f\), for daily Sharpe ratios from \(-0.15\) to \(+0.15\). The reference line is the zero-edge bound \(\varsigma D\) of Proposition 3. (b, bottom) Mean account life in trading days. Base funded sheet: EOD trailing $2,000 floor locking at +$100, $2,100 buffer, $500 minimum withdrawal, 250-day horizon. 10,000 accounts per point.</figcaption>
+</figure>
+
+<h2>6&nbsp;&nbsp;Pricing the ticket and maximising its value</h2>
+<h3>6.1&nbsp;&nbsp;Four stylised sheets</h3>
+<p>Table 1 prices four stylised evaluations that share the base funded stage. "One size" trades \(\rho=0.25\) in both stages. "Sized per stage" picks the evaluation and funded sizes that maximise \(V\) on the grid. At zero edge every sheet, the monthly one included, has positive value at one size and roughly two to five times as much when each stage is sized separately. The intraday-trailing sheet D is the poorest, and the static sheet A gains nothing in the evaluation from sizing, as Corollary 1 predicts, but it does gain in the funded stage. The upper bound from Corollary 1 and Proposition 3 is \(0.40\times\$1{,}800-F\approx\$720-F\) for this geometry.</p>
+
+<p class="tcap"><b>Table 1.</b> Stylised tickets at zero edge (\(D=\$2{,}000\), \(T=\$3{,}000\), base funded stage)</p>
+<table>
+<thead><tr><th class="l">Sheet</th><th>P(pass)<br>one size</th><th>Fees<br>one size</th><th>V one size</th><th>Fair fee<br>one size</th><th>Sizes per stage<br>\(\rho_e\,/\,\rho_f\)</th><th>P(pass)<br>per stage</th><th>V per stage</th><th>Break-even \(s\)<br>one size</th></tr></thead>
+<tbody>
+<tr><td class="l">A: Static floor, $150 once</td><td>0.40</td><td>$150</td><td>$138</td><td>$288</td><td>2 / 2</td><td>0.40</td><td>$323</td><td>&minus;0.041</td></tr>
+<tr><td class="l">B: EOD trailing, $135 once</td><td>0.28</td><td>$135</td><td>$64</td><td>$199</td><td>2 / 2</td><td>0.40</td><td>$331</td><td>&minus;0.028</td></tr>
+<tr><td class="l">C: EOD trailing + 50% rule, $49/month + $149</td><td>0.28</td><td>$62</td><td>$97</td><td>$159</td><td>0.35 / 2</td><td>0.29</td><td>$243</td><td>&minus;0.047</td></tr>
+<tr><td class="l">D: Intraday trailing, $150 once</td><td>0.25</td><td>$150</td><td>$28</td><td>$178</td><td>2 / 2</td><td>0.28</td><td>$185</td><td>&minus;0.014</td></tr>
+</tbody></table>
+<p class="tnote">V is the ticket's expected value to the trader, which equals the firm's expected loss on it. Fair fee is the expected fee at which V = 0 with one size, \(P(V_f-A)\); for sheet C it is the expected total of monthly fees. Break-even \(s\) is the daily Sharpe at which the one-size ticket is worth zero, interpolated on the grid.</p>
+
+<h3>6.2&nbsp;&nbsp;Sizing each stage separately</h3>
+<p>The two stages want opposite sizes. In the evaluation, value comes from passing quickly and cheaply, which favours size unless the edge is clearly positive. In the funded stage, value comes from surviving long enough to collect the edge, which favours a small size, or from the drawdown given up, which size does not change. Figure 6 compares one size throughout with sizes chosen per stage. On sheet B, sizing per stage raises the zero-edge value from $64 to $331, at \(s=-0.05\) from &minus;$50 to $278, and at \(s=+0.05\) from $304 to $518. Per-stage sizing at zero edge is worth more than one size at \(s=+0.05\), so it is worth more than 0.05 of daily Sharpe (0.8 of annual Sharpe). The optimal sizes switch at zero edge. On sheet B the best evaluation size is \(\rho_e=\)2 at \(s=-0.10\) and 2 at zero edge, but 0.08 at \(s=+0.10\). The best funded size is 2 at \(s\le0\) and 0.12 at every positive edge. The consistency rule on sheet C smooths the switch: its best evaluation size falls gradually, from 1.0 at \(s=-0.15\) to 0.35 at zero edge.</p>
+
+<figure>
+<img src="figs/f6_ticket_ev.png" alt="Figure 6">
+<figcaption><b>Figure 6. Ticket value and the sizes that maximise it.</b> (a, top) Expected value of a ticket to the trader against daily Sharpe net of costs, for sheets B (EOD trailing, $135 once), C (EOD trailing with a 50% consistency rule, $49 a month and $149 activation) and D (intraday trailing, $150 once). Dashed lines: one size \(\rho=0.25\) in both stages. Solid lines: sizes chosen per stage. The axis is cut at $1,100; at \(s=+0.15\) per-stage values reach about $4,000–4,300. (b, bottom) The evaluation size that maximises value for each sheet, and the funded size, which is common to all sheets.</figcaption>
+</figure>
+
+<h3>6.3&nbsp;&nbsp;Implied edge</h3>
+<p>An option price implies a volatility; a disclosed pass rate implies an edge. One large futures firm reports that 16.8% of its 2025 evaluations passed and that a third of its funded traders received a payout [2]. A technology vendor's data on 300,000 accounts across ten firms shows about 45% of funded traders paid and 7% of all traders [1]. Inverting the model at \(\rho=0.25\), a 16.8% pass rate on the consistency sheet C implies a daily Sharpe of about &minus;0.08, an annual Sharpe of &minus;1.2. A funded payout rate of 33% implies +0.03, and 45% implies +0.09. The inversion is rough: real traders vary in size and edge, and real funded rules have more conditions than ours. But the picture is consistent with independent evidence that most active retail futures traders lose after costs [12, 13]. The average evaluation is bought by a trader with a clearly negative edge. Funded payout rates imply a daily Sharpe at or above zero. That fits selection by passing, but our funded sheet has fewer payout conditions than real ones, which biases this inversion upward.</p>
+
+<h3>6.4&nbsp;&nbsp;The firm's side</h3>
+<p>Because the ticket is zero-sum, everything above is also the firm's pricing problem. A firm can sell tickets worth more than their price to a disciplined zero-edge trader and still profit, because its revenue is set by the population, and the population's implied edge is negative. The rules it adds are best read as screens. A trailing floor penalises variance and lowers \(\bar d\). A consistency rule blocks the one-day bold pass that a gambler would use. Minimum days, payout buffers and caps limit how much of \(\varsigma D\) a zero-edge funded trader can extract. Without them, Figure 5 shows that even a negative-edge trader who sizes up in the funded account collects over $1,000 on average. Each costs a skilled steady trader little and a zero-edge bold one a lot. A trader comparing firms should price the whole sheet: the fee, the floor type, the consistency rule, the funded buffer and the split all enter (1). The headline target and fee are only part of it.</p>
+
+<h2>7&nbsp;&nbsp;An empirical comparison: the overnight premium against a coin flip</h2>
+<p>The Brownian model of Sections 3&ndash;6 has no fat tails, no gaps and no clustering. To test it, and to see what a small real edge is worth inside a ticket, we run the same sheets on real paths. The trade is the <b>overnight premium (OVN)</b>: long one or more micro E-mini Nasdaq-100 futures (MNQ) from 18:00 to 09:30 ET every night, one position per night, inside every futures firm's trading hours. Its benchmark is a <b>coin flip</b> on the same nights, long or short at random. The coin keeps every feature of the real paths and removes the drift, so it is the right zero-edge baseline.</p>
+<h3>7.1&nbsp;&nbsp;Data and design</h3>
+<p>We use 1,215 overnight sessions from 2018 to 2022 with minute highs and lows, roll sessions removed, bootstrapped i.i.d. by night. Later years are held out and were not read. One MNQ held overnight earned $22 per night with a standard deviation of $415 (\(t=\)1.86; not significant at 5%). Night returns have skewness +0.68 and excess kurtosis 8.6, far from Gaussian. At a cost of $2.00 per MNQ round trip (commission plus one tick), the net daily Sharpe ratio is \(s=\)+0.049 for OVN (+0.77 annualised) and &minus;0.005 for the coin. One MNQ is \(\rho=\)0.21 on a $2,000 drawdown, so the contract grid of 1&ndash;10 MNQ spans \(\rho\approx0.2\)&ndash;2.1. To move continuously between the two trades, we go long with probability \(q\): \(q=\tfrac12\) is the coin, \(q=1\) is OVN, and the drift scales as \(2q-1\). Exits happen at the first minute touch of the target (or consistency cap or take-profit) or the floor, with ties going to the floor; otherwise the position closes at 09:30. Each configuration runs 20,000 evaluations or 10,000 funded accounts. The sheets are A, B and C from Table 1, plus C with a take-profit at \(0.9\,cT\) (Section 4.3).</p>
+<p><b>Check.</b> With costs set to zero, the coin on the static sheet passes 0.397 of 40,000 evaluations, against \(D/(T+D)=0.40\). Proposition 1 holds on fat-tailed paths, as it must: it uses only the martingale property.</p>
+
+<figure>
+<img src="figs/f7_ovn_coin.png" alt="Figure 7">
+<figcaption><b>Figure 7. The overnight premium against a coin flip on real paths.</b> (a, top) Pass probability against MNQ contracts held overnight for sheets A (static), B (EOD trailing) and C (EOD trailing, 50% consistency rule). Dashed lines: coin, which has the same paths and random direction. Solid lines: OVN, long every night. Crosses: the Brownian engine of Sections 3&ndash;6 at the same net daily Sharpe and \(\rho\). (b, bottom) The trader's expected funded payouts on the base funded sheet. DEV nights 2018&ndash;2022, $2.00 per MNQ round trip, 20,000 evaluations or 10,000 funded accounts per point.</figcaption>
+</figure>
+
+<h3>7.2&nbsp;&nbsp;Pass rates</h3>
+<p>Figure 7a reproduces each prediction of Section 4 on real paths.</p>
+<ol>
+<li><b>Static floor (A).</b> The coin passes 0.38&ndash;0.40 at every size, as Corollary 1 says it must, with slightly less than 0.40 because of costs. OVN passes 0.53 at 1 MNQ and 0.42 at 10. The edge-times-duration term shrinks as \(1/\rho\), so the premium is worth about 15 points of pass rate at one contract and almost nothing at ten.</li>
+<li><b>EOD trailing (B).</b> The coin rises from 0.28 at 1 MNQ to 0.37 at 10: bold play at zero edge. OVN is U-shaped, as Figure 3 predicted for \(s\approx+0.05\): 0.38 at 1 MNQ, 0.32 at 2 and 0.39 at 10. At ten contracts the coin and OVN pass at almost the same rate. At bold size the premium hardly matters for passing; the floor geometry decides.</li>
+<li><b>Consistency (C).</b> Both trades lose pass rate with size, the coin from 0.25 to 0.12 and OVN from 0.36 to 0.15. A take-profit at \(0.9\,cT\) turns this around: the coin then reaches 0.33 at 5 MNQ.</li>
+</ol>
+<p>The Brownian engine (crosses) matches the real paths to within about 0.04 on sheets A and B, and usually much closer. It is too optimistic on sheet C at large size: it gives the coin 0.18 at 10 MNQ against 0.12 on real paths. Fat-tailed nights breach the consistency cap more often than Gaussian ones. The model is reliable where the rules depend only on the barriers and less reliable where they depend on the size of single days.</p>
+
+<h3>7.3&nbsp;&nbsp;Funded value</h3>
+<p>Figure 7b shows the funded stage. The coin's value rises with size, from $673 at 1 MNQ to $1,026 at 10. As Proposition 3 says, a zero-edge account pays out the drawdown it surrenders, and larger size surrenders it before the horizon ends. OVN is worth $1,232 at 1 MNQ, so the premium is worth $559 per funded account at that size. Its value falls to $877 at 4 MNQ and recovers to $1,146 at 10, where it is mostly drawdown again. The Brownian engine overstates funded value at five or more contracts by 12&ndash;34%. Large overnight moves end real accounts before they reach the payout threshold more often than the Gaussian model allows.</p>
+
+<h3>7.4&nbsp;&nbsp;What the premium is worth inside a ticket</h3>
+<p>Table 3 and Figure 8 value the tickets. Three findings stand out.</p>
+<ol>
+<li><b>The premium is worth $247&ndash;$398 per ticket at one contract.</b> That is the gap between OVN and the coin when both trade 1 MNQ in both stages.</li>
+<li><b>Sizing alone recovers $113&ndash;$196 of it at zero edge.</b> A coin flip sized per stage, bold in the funded account and sized to the sheet in the evaluation, is worth $247 on sheet B, against $331 for OVN at one contract. Sizing recovers about 70% of the premium's value on sheet B and on C with the take-profit, about half on C, and about a third on the static sheet, where size cannot help the coin pass.</li>
+<li><b>At the low end of the drift's confidence interval, the premium adds almost nothing.</b> The DEV estimate has \(t=\)1.86, so its one-sided 90% lower bound is a net daily Sharpe of +0.001, essentially zero. At \(q=0.6\) (\(s=\)+0.006), the nearest grid point, the best ticket beats the best coin ticket by only $9&ndash;$18. The defensible value of trading the premium in a prop account is therefore mostly the sizing value, and that value exists without any edge.</li>
+</ol>
+<p>The optimal sizes switch as Section 6.2 predicts (Figure 8b). The funded size moves from 10 MNQ for the coin to 1 MNQ once \(q\ge0.9\). The evaluation size follows the sheet. On the static sheet any drift moves it to one contract. On sheet B it stays at ten, because OVN's U-shaped pass rate is slightly higher at the bold end. Under the consistency rule it is 1&ndash;2 contracts, or 5&ndash;6 with the take-profit. The timid optimum of Section 6 (\(\rho\approx0.08\)) lies below one MNQ (\(\rho=\)0.21). On the real contract grid, timid play is a corner: one contract is as small as the trade can go.</p>
+
+<div style="break-inside: avoid; page-break-inside: avoid;"><p class="tcap"><b>Table 3.</b> Ticket value to the trader, coin against the overnight premium, real overnight paths (DEV 2018&ndash;2022)</p>
+<table>
+<thead><tr><th class="l">Sheet</th><th>Coin<br>1 MNQ</th><th>Coin<br>per stage</th><th>OVN<br>1 MNQ</th><th>OVN<br>per stage</th><th>\(q=0.6\)<br>per stage</th></tr></thead>
+<tbody>
+<tr><td class="l">A: static floor, $150 once</td><td>$110</td><td>$257&nbsp;(6&nbsp;/&nbsp;10)</td><td>$508</td><td>$508&nbsp;(1&nbsp;/&nbsp;1)</td><td>$275&nbsp;(1&nbsp;/&nbsp;10)</td></tr>
+<tr><td class="l">B: EOD trailing, $135 once</td><td>$52</td><td>$247&nbsp;(10&nbsp;/&nbsp;10)</td><td>$331</td><td>$346&nbsp;(10&nbsp;/&nbsp;1)</td><td>$256&nbsp;(10&nbsp;/&nbsp;10)</td></tr>
+<tr><td class="l">C: EOD trailing + 50% rule, $49/month</td><td>$50</td><td>$163&nbsp;(2&nbsp;/&nbsp;10)</td><td>$298</td><td>$298&nbsp;(1&nbsp;/&nbsp;1)</td><td>$173&nbsp;(2&nbsp;/&nbsp;10)</td></tr>
+<tr><td class="l">C + take-profit at 0.9cT</td><td>$56</td><td>$237&nbsp;(5&nbsp;/&nbsp;10)</td><td>$303</td><td>$334&nbsp;(5&nbsp;/&nbsp;1)</td><td>$247&nbsp;(5&nbsp;/&nbsp;10)</td></tr>
+</tbody></table>
+<p class="tnote">"Per stage" picks the evaluation and funded contract counts (shown as eval / funded) that maximise value on the 1&ndash;10 MNQ grid. Coin \(s=\)&minus;0.005, \(q=0.6\) \(s=\)+0.006, OVN \(s=\)+0.049. Sheet A's coin optimum is not well determined: on a static floor the coin's pass rate is flat in size, so any evaluation size is within noise of the best.</p></div>
+
+<figure>
+<img src="figs/f8_ovn_ticket.png" alt="Figure 8">
+<figcaption><b>Figure 8. Ticket value as the drift is dialled in.</b> (a, top) Expected ticket value against net daily Sharpe for sheets A, B, C and C with a take-profit at \(0.9\,cT\), moving from the coin (left, \(q=0.5\)) to full OVN (right, \(q=1\)). Solid lines: contract counts chosen per stage. Dashed lines: 1 MNQ in both stages. The shaded band runs from the drift's one-sided 90% lower bound to its point estimate. (b, bottom) The evaluation size that maximises value for each sheet, and the funded size, which is common to all sheets.</figcaption>
+</figure>
+
+<p><b>Caveats.</b> The drift estimate comes from five years of development data and is not significant. Later years were not read. Some firms forbid holding positions through 08:30 ET news in funded accounts, which an overnight hold would breach on those days; this is not modelled. Costs are a flat $2.00 per contract round trip. These are measurements, not a recommendation to trade the premium.</p>
+
+<h2>8&nbsp;&nbsp;Practical summary and limitations</h2>
+<p><b>A recipe for a trader whose strategy is fixed.</b></p>
+<ol>
+<li>Estimate \(s\) net of all costs, conservatively. If it is not clearly positive, assume it is negative.</li>
+<li>Price the ticket with (1) on the firm's actual rules, including the funded stage. Buy only if \(V&gt;0\) at a conservative \(s\).</li>
+<li>Prefer static or EOD-trailing floors to intraday trailing, one-time fees to monthly ones, and sheets without consistency rules if bold play is the plan.</li>
+<li>Size the evaluation up to the contract limit if \(s\le0\). With a real edge, size it down until the extra fees or the horizon bind.</li>
+<li>Under a consistency rule, stop each day at about 90% of the cap.</li>
+<li>With a real edge, size the funded account small, around \(\rho_f\approx0.1\) here. Without one, the funded value is the drawdown surrendered, which a larger size collects before horizons and caps bind. Scale contracts to volatility so \(\rho\) stays where it was chosen, and withdraw when allowed if caps or horizons apply.</li>
+<li>Trade minis, not micros, once size allows. Remember that copies of one strategy across accounts do not diversify.</li>
+</ol>
+<p><b>Limitations.</b> P&amp;L is modelled as Brownian motion with constant drift and volatility. Real P&amp;L has fat tails, volatility clustering and behaviour that changes after gains and losses. Section 7 shows the model holds up for pass rates on barrier-only sheets but overstates pass rates under consistency rules and funded value at large size. The real-path test uses one trade, one instrument and five years of data. The sheets are stylised: real sheets add minimum days, scaling plans, news restrictions, per-payout caps and transitions to live accounts. Funded accounts are assumed simulated, so the firm's cost is its payouts. The implied-edge inversion rests on unaudited disclosures with unclear denominators. None of the results is a statement about a named firm.</p>
+
+<h2>9&nbsp;&nbsp;Conclusion</h2>
+<p>A prop evaluation is a barrier option on the trader's own P&amp;L, followed by a long option on the funded account. Its pass rate is fixed by an effective drawdown and by edge times time in the market, and nothing else. Reward:risk, win rate and trade shape do not enter. Without an edge, no choice can lift the pass rate above \(D/(T+D)\) or the funded payout above the split times the drawdown. Within those bounds, the strategy-preserving levers are real: trade large when the edge is doubtful and small when it is real, choose the floor and fee structure, work around consistency caps, cut cost per unit of risk, and size the funded account separately from the evaluation. On the stylised sheets, together they are worth more than 0.05 of daily Sharpe, or 0.8 of annual Sharpe. They cannot turn a negative edge into a positive one. The firm's pricing assumes that most buyers have one. On real overnight paths, a small and uncertain edge such as the overnight premium is worth a few hundred dollars per ticket at one contract, but a coin flip sized per stage recovers a third to three-quarters of that, and at the low end of the drift estimate, nearly all of it.</p>
+
+<h2>Code and reproducibility</h2>
+<p>All results come from the scripts in this paper's folder: <code>engine.py</code> (vectorised evaluation and funded simulator), <code>grid.py</code> (writes <code>grid.json</code>; 20,000 evaluations or 10,000 funded accounts per configuration, fixed seeds) and <code>figs.py</code> (figures and <code>tables.json</code>). <code>ovn.py</code> runs Section 7 on the E06 overnight night store (DEV 2018&ndash;2022; later data unread), booked as 300 configurations in the lab ledger (E36, hidden-trials seq 181), and writes <code>ovn.json</code>. <code>build.py</code> fills this paper's numbers from those files. Sections 3&ndash;6 use no market data.</p>
+
+<h2>References</h2>
+<ol class="refs">
+<li>Finance Magnates (2024, September 18). Exclusive: Only 7% of 300,000 prop trading accounts achieved payouts. <a href="https://financemagnates.com/forex/analysis/exclusive-only-7-of-300000-prop-trading-accounts-achieved-payouts">link</a>.</li>
+<li>Topstep 2025 programme statistics as reported by third-party summaries (16.8% of Trading Combines passed; 33.3% of funded traders paid). Not verified against the firm's primary page. <a href="https://tradecovex.com/guides/how-many-combines-passed-express-topstep-2025">link</a>.</li>
+<li>Feller, W. (1968). <i>An Introduction to Probability Theory and Its Applications</i>, Vol. 1, 3rd ed. Wiley. Ch. XIV.</li>
+<li>Wald, A. (1944). On cumulative sums of random variables. <i>Annals of Mathematical Statistics</i>, 15(3), 283&ndash;296.</li>
+<li>Taylor, H. M. (1975). A stopped Brownian motion formula. <i>Annals of Probability</i>, 3(2), 234&ndash;246.</li>
+<li>Lehoczky, J. P. (1977). Formulas for stopped diffusion processes with stopping times based on the maximum. <i>Annals of Probability</i>, 5(4), 601&ndash;607.</li>
+<li>Dubins, L. E., &amp; Savage, L. J. (1965). <i>How to Gamble If You Must: Inequalities for Stochastic Processes</i>. McGraw-Hill.</li>
+<li>Browne, S. (1999). Reaching goals by a deadline: digital options and continuous-time active portfolio management. <i>Advances in Applied Probability</i>, 31(2), 551&ndash;577.</li>
+<li>Carpenter, J. N. (2000). Does option compensation increase managerial risk appetite? <i>Journal of Finance</i>, 55(5), 2311&ndash;2331.</li>
+<li>Goetzmann, W. N., Ingersoll, J. E., &amp; Ross, S. A. (2003). High-water marks and hedge fund management contracts. <i>Journal of Finance</i>, 58(4), 1685&ndash;1718.</li>
+<li>Panageas, S., &amp; Westerfield, M. M. (2009). High-water marks: high risk appetites? Convex compensation, long horizons, and portfolio choice. <i>Journal of Finance</i>, 64(1), 1&ndash;36.</li>
+<li>Barber, B. M., Lee, Y.-T., Liu, Y.-J., &amp; Odean, T. (2014). The cross-section of speculator skill: evidence from day trading. <i>Journal of Financial Markets</i>, 18, 1&ndash;24.</li>
+<li>Chague, F., De-Losso, R., &amp; Giovannetti, B. (2019). Day trading for a living? SSRN Working Paper 3423101.</li>
+<li>Grossman, S. J., &amp; Zhou, Z. (1993). Optimal investment strategies for controlling drawdowns. <i>Mathematical Finance</i>, 3(3), 241&ndash;276.</li>
+<li>Magdon-Ismail, M., Atiya, A. F., Pratap, A., &amp; Abu-Mostafa, Y. S. (2004). On the maximum drawdown of a Brownian motion. <i>Journal of Applied Probability</i>, 41(1), 147&ndash;161.</li>
+</ol>
+</body>
+</html>
