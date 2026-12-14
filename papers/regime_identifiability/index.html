@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discrete States or Continuous Volatility?</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]});"></script>
+<style>
+  @page { size: A4; margin: 22mm 22mm 24mm 22mm; }
+  html { background: #fff; }
+  body { font-family: Cambria, "Times New Roman", Georgia, serif; font-size: 10.6pt; line-height: 1.42;
+         color: #111; max-width: 166mm; margin: 0 auto; text-align: justify; hyphens: auto; }
+  h1 { font-size: 19pt; line-height: 1.2; text-align: center; margin: 0 0 4pt; font-weight: 600; }
+  .subtitle { text-align: center; font-size: 11.5pt; font-style: italic; margin: 0 0 8pt; color: #333; }
+  .byline { text-align: center; font-size: 11pt; margin: 0 0 4pt; letter-spacing: .02em; }
+  .note { text-align: center; font-size: 8.8pt; color: #555; margin: 0 0 14pt; }
+  .abstract { margin: 0 8mm 14pt; font-size: 9.8pt; }
+  .abstract h2 { text-align: center; font-size: 10.5pt; margin: 0 0 4pt; text-transform: uppercase; letter-spacing: .08em; }
+  .kw { font-size: 9pt; margin-top: 6pt; }
+  h2 { font-size: 12.5pt; margin: 16pt 0 5pt; font-weight: 600; }
+  h3 { font-size: 10.8pt; margin: 11pt 0 3pt; font-weight: 600; font-style: italic; }
+  p { margin: 0 0 6pt; }
+  figure { margin: 10pt 0 12pt; page-break-inside: avoid; break-inside: avoid; }
+  figure img { width: 90%; display: block; margin: 0 auto; }
+  figcaption { font-size: 8.9pt; line-height: 1.35; margin-top: 4pt; color: #222; }
+  figcaption b { font-weight: 600; }
+  .prop { margin: 8pt 0; padding: 6pt 9pt; border-left: 2.5pt solid #3b5ba5; background: #f6f7fa; page-break-inside: avoid; }
+  .prop b:first-child { font-variant: small-caps; }
+  table { border-collapse: collapse; margin: 8pt auto 4pt; font-size: 9pt; page-break-inside: avoid; }
+  th, td { padding: 2.5pt 8pt; text-align: right; }
+  th { border-bottom: .8pt solid #111; font-weight: 600; }
+  thead tr:first-child th { border-top: 1.2pt solid #111; }
+  tbody tr:last-child td { border-bottom: 1.2pt solid #111; }
+  td:first-child, th:first-child { text-align: left; }
+  td.l, th.l { text-align: left; }
+  .tcap { font-size: 8.9pt; text-align: center; margin: 10pt 0 2pt; }
+  .tnote { font-size: 8.4pt; color: #333; margin: 2pt 6mm 10pt; }
+  .pos { color: #1e6e50; } .neg { color: #b03a2e; }
+  ol.refs { font-size: 8.9pt; padding-left: 16pt; } ol.refs li { margin-bottom: 3pt; text-align: left; }
+  a { color: #23408f; text-decoration: none; }
+  .katex { font-size: 1.02em; }
+  .katex-display { margin: 6pt 0; }
+  .eq { display: flex; align-items: center; } .eq > div { flex: 1; } .eq .n { flex: 0 0 26pt; text-align: right; font-size: 9.6pt; }
+</style>
+<style>
+  @media screen {
+    body { padding: 0 18px 48px; }
+    .pr-nav {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 0 10px; margin: 0 0 18px;
+      border-bottom: 1px solid #e2e2e2;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13px; color: #555;
+    }
+    .pr-nav a { color: #23408f; text-decoration: none; }
+    .pr-nav a:hover { text-decoration: underline; }
+    .pr-nav-links { display: flex; align-items: center; gap: 14px; }
+    .pr-pill {
+      display: inline-block; padding: 3px 9px; border-radius: 4px;
+      border: 1px solid #d0d7e2; background: #f6f8fb; color: #23408f;
+      font-weight: 500;
+    }
+    .pr-pill:hover { background: #eaf0f9; text-decoration: none !important; }
+  }
+  @media print {
+    .pr-nav { display: none !important; }
+  }
+</style>
+</head>
+<body>
+<nav class="pr-nav" aria-label="Paper navigation"><a href="../../">&larr; Personal Research</a><div class="pr-nav-links"><a class="pr-pill" href="regime_identifiability.pdf">PDF (1.7 MB)</a> <a href="https://github.com/qwkw/Personal-Research/tree/main/papers/regime_identifiability">GitHub</a></div></nav>
+
+
+<h1>Discrete States or Continuous Volatility?</h1>
+<p class="subtitle">Why regime detectors find persistent regimes in continuous volatility processes, and how to test identifiability</p>
+<p class="byline">@negvol &middot; 2026</p>
+<p class="note">Working paper. A statistical theory, Monte Carlo benchmark, and historical audit of SPY, TLT, GLD, EURUSD (2000&ndash;2014) and SPX 5-minute realized volatility (2006&ndash;2014). No trading strategy is tested.</p>
+
+<div class="abstract">
+<h2>Abstract</h2>
+<p>Hidden Markov models (HMMs), online change-point detectors, and distributional clustering routinely partition financial returns into "low-volatility" and "high-volatility" regimes with self-transition probabilities near 0.90&ndash;0.99. We show that persistent multi-state fits are not evidence of discrete market regimes. Any continuous, autocorrelated volatility process with zero discrete states forces a Gaussian HMM to reject \(K=1\) by BIC and generates transition persistence indistinguishable from a true Markov-switching process. Across 40 simulated 5-year paths (\(T = \) 1,260 days) per process, BIC selects \(K \ge 2\) on 95% of GARCH(1,1) paths, 100% of Heston stochastic-volatility paths, and 100% of rough log-volatility paths (\(H=0.12\)), with mean self-transition probabilities of 0.978, 0.974, and 0.899 (compared with 0.967 on a true 2-state Markov-switching process). Bayesian online change-point detection (BOCPD) fires 12.4 false change points per 1,000 days on continuous rough volatility, and Wasserstein-1 \(k\)-means reports cluster persistence of 0.86. As sample length grows from 250 to 3,500 days, true Markov switching locks onto \(K^* =\) 2.00, whereas Heston and rough volatility proliferate into \(K^* =\) 3.90 and 2.80 quantile bands. Benchmarking six identifiability diagnostics on 90 test paths reveals a sharper limit: on daily returns alone, neither naive HMM log-likelihood (AUROC 0.706, 0% power at 5% false-positive rate) nor a GARCH(1,1) parametric bootstrap (AUROC 0.725, 0% power, because rough volatility also rejects Markovian GARCH 50% of the time) cleanly separates switching from rough volatility. Separation requires either high-frequency log realized-variance bimodality (Hartigan dip AUROC 1.000, 100% power; Sarle BC AUROC 1.000, 100% power) or split-window Viterbi stability (ARI AUROC 0.933, 60% power). On historical daily returns (2000&ndash;2014), BIC picks \(K^* = 3\text{--}4\) on SPY, TLT, GLD, and EURUSD, yet the GARCH(1,1) bootstrap does not reject a continuous null at 5% on SPY (\(p =\) 0.10), TLT (\(p =\) 0.10), or EURUSD (\(p =\) 0.33), rejecting only on GLD (\(p =\) 0.03). Real SPX 5-minute log realized variance (2,239 days, 2006&ndash;2014) is unimodal (Hartigan dip 0.0046, Gaussian \(p =\) 0.17, Sarle BC 0.385) with rough variogram exponent \(\hat{H} =\) 0.17.</p>
+<p class="kw"><b>Keywords:</b> regime switching, hidden Markov models, rough volatility, Heston model, Bayesian online change-point detection, Wasserstein clustering, identifiability, parametric bootstrap</p>
+</div>
+
+<h2>1&nbsp;&nbsp;Introduction</h2>
+<p>Regime-switching models are standard tools in quantitative risk management, macro-finance, and asset allocation [1, 2]. A typical workflow fits a 2- or 3-state Gaussian Hidden Markov Model (HMM), runs Bayesian Online Change-Point Detection (BOCPD) [3], or applies Wasserstein-1 (\(W_1\)) \(k\)-means clustering to rolling return windows [4], observes a sharp jump in log-likelihood over a 1-state Gaussian baseline plus self-transition probabilities near 0.97, and concludes that the market switches between discrete latent states.</p>
+<p>That inference rests on an invalid null hypothesis. Comparing a 2-state HMM against a 1-state homoskedastic Gaussian model tests whether volatility is constant, not whether volatility jumps between discrete states. Continuous stochastic volatility processes, including GARCH(1,1) [5], Heston's square-root diffusion [6], and rough fractional volatility [7], have strictly unimodal stationary distributions and zero discrete switches, yet they produce heavy tails and slow autocorrelation in variance. When a discrete-state detector is fitted to a continuous volatility curve, it approximates the continuous density with a finite mixture and inherits the volatility autocorrelation as apparent state persistence.</p>
+<p>This paper formalizes why discrete-state detectors produce spurious regimes on continuous volatility processes, compares three popular detector families under controlled null models, and evaluates diagnostics that actually distinguish discrete Markov switching from continuous volatility. We make five contributions:</p>
+<ol>
+<li><b>Guaranteed false regime discovery under continuous volatility (Section 3, Propositions 1&ndash;2).</b> We show why BIC selects \(K \ge 2\) on 95%&ndash;100% of continuous volatility paths, why apparent HMM persistence reaches 0.978&ndash;0.899, and why continuous volatility proliferates into \(K^* = 3\text{--}4\) states as sample length grows while true Markov switching locks onto \(K^* \approx 2\).</li>
+<li><b>Cross-detector audit (Section 4.1).</b> We run Gaussian HMMs, Adams&ndash;MacKay BOCPD, and Horvath&ndash;Issa&ndash;Muguruza Wasserstein-1 \(k\)-means on the same five data-generating processes (IID, GARCH(1,1), Heston, rough log-volatility, and true 2-state Markov switching), showing that all three detectors manufacture persistent regimes on continuous nulls.</li>
+<li><b>Stability and dwell-time geometry (Section 4.2&ndash;4.3, Proposition 3).</b> True discrete regimes show high split-window Adjusted Rand Index (0.98) and near-geometric dwell-time variation (CV 1.08). Continuous rough volatility exhibits lower window and frequency stability (0.64 and 0.24) and over-dispersed dwell times (CV 1.14) caused by short threshold flickers.</li>
+<li><b>Identifiability benchmark (Section 5, Proposition 4).</b> On 90 test paths separating true Markov switching from Heston and rough volatility, daily-return likelihood tests fail: naive HMM \(\Delta\ell_{21}\) gives AUROC 0.706 (0% power at 5% false-positive rate), and a GARCH(1,1) bootstrap reaches only AUROC 0.725 (0% power) because rough volatility itself rejects Markovian GARCH. High-frequency log-RV unimodality (Hartigan dip AUROC 1.000, 100% power; Sarle BC AUROC 1.000, 100% power) and split-window ARI (AUROC 0.933, 60% power) break the observational equivalence.</li>
+<li><b>Historical market audit (Section 6).</b> On daily SPY, TLT, and EURUSD returns (2000&ndash;2014), a continuous GARCH(1,1) null explains the entire HMM likelihood gain (\(p =\) 0.10&ndash;0.33); GLD rejects Markovian GARCH (\(p =\) 0.03), consistent with either rough/jump volatility or switching. Real SPX 5-minute log realized variance (2006&ndash;2014, 2,239 days) is unimodal (dip 0.0046, \(p =\) 0.17, BC 0.385) with rough Hurst exponent \(\hat{H} =\) 0.17.</li>
+</ol>
+
+<h2>2&nbsp;&nbsp;Models and regime detectors</h2>
+<h3>2.1&nbsp;&nbsp;Five data-generating processes</h3>
+<p>Every simulated return path has unconditional annualized volatility \(\sigma_0 = 16\%\) (\(\sigma_{0,d} = 0.16/\sqrt{252}\)) and conditional daily distribution \(r_t = \sigma_t \varepsilon_t\) with \(\varepsilon_t \stackrel{\text{i.i.d.}}{\sim} \mathcal{N}(0, 1)\). Alongside daily returns, we generate daily 5-minute realized variance (\(M = 78\) intraday bars) from its exact conditional distribution \(\widehat{\mathrm{RV}}_t = \sigma_t^2 \chi^2_M / M\). We compare five volatility processes:</p>
+<ol>
+<li><b>IID (negative control):</b> constant \(\sigma_t = \sigma_{0,d}\).</li>
+<li><b>GARCH(1,1) (continuous discrete-time null):</b> \(\sigma_t^2 = \omega + 0.09 r_{t-1}^2 + 0.89 \sigma_{t-1}^2\), matching typical equity variance persistence (\(\alpha + \beta = 0.98\)).</li>
+<li><b>Heston SV (continuous Markovian diffusion):</b> \(dv_t = \kappa(\theta - v_t)dt + \xi\sqrt{v_t}dW_t\) with \(\kappa = 3.0\), \(\theta = 0.16^2\), \(\xi = 0.45\) (four Milstein substeps per day; zero jumps, zero discrete states).</li>
+<li><b>Rough log-volatility (continuous non-Markovian null):</b> \(\sigma_t = \sigma_{0,d}\exp(\nu Y_t - \tfrac12\nu^2)\) with \(\nu = 0.55\), where \(Y_t\) is a strictly stationary Gaussian process with Schoenberg stretched-exponential covariance \(\mathrm{Cov}(Y_t, Y_{t+h}) = \exp(-c|h|^{2H})\), Hurst exponent \(H = 0.12\) [7], and 40-day decorrelation scale. Its stationary distribution of \(\log \sigma_t^2\) is strictly unimodal Gaussian.</li>
+<li><b>True 2-state Markov switching (positive control):</b> Hamilton [1] volatility states \(\sigma_L = 10\%\), \(\sigma_H = 28\%\) (annualized), transition probabilities \(p_{LL} = 0.985\) and \(p_{HH} = 0.950\) (stationary high-vol share 23.1%, mean diagonal persistence 0.968).</li>
+</ol>
+
+<h3>2.2&nbsp;&nbsp;Three regime detectors</h3>
+<p>On every path we run three standard detectors from scratch: (i) a <b>Gaussian HMM</b> fitted by Rabiner-scaled Baum&ndash;Welch EM for \(K \in \{1, 2, 3, 4\}\) with Viterbi decoding and BIC order selection (\(\mathrm{BIC}_K = -2\ell_K + [K(K-1) + 3K - 1]\ln T\)); (ii) <b>Bayesian Online Change-Point Detection (BOCPD)</b> [3] with exact Normal-Inverse-Gamma conjugate Student-\(t\) predictives and constant hazard \(h = 1/120\), counting detected change points whenever the MAP run length drops from \(\ge 15\) to \(\le 5\); and (iii) <b>Wasserstein-1 (\(W_1\)) \(k\)-means clustering</b> [4] on 20-day rolling empirical return distributions (step 5 days, \(K=2\)), using exact 1D \(W_1\) distance (mean absolute quantile difference) and coordinate-wise median barycenters.</p>
+
+<h2>3&nbsp;&nbsp;Theory</h2>
+<div class="prop"><b>Proposition 1 (spurious HMM selection and inherited persistence).</b> Let \(r_t = \sigma_t \varepsilon_t\) with \(\varepsilon_t \stackrel{\text{i.i.d.}}{\sim} \mathcal{N}(0, 1)\) independent of a stationary continuous volatility process \(\sigma_t &gt; 0\) satisfying \(\mathrm{Var}(\sigma_t^2) &gt; 0\) and \(\mathrm{Corr}(\sigma_t^2, \sigma_{t-1}^2) &gt; 0\). Then:
+<br>(a) The marginal return density \(p(r)\) is a continuous scale mixture of normals, strictly non-Gaussian (\(D_{\mathrm{KL}}(p \,\|\, \mathcal{N}(0,\bar{\sigma}^2)) &gt; 0\)). A \(K=2\) Gaussian HMM achieves a strictly higher expected log-likelihood per observation than \(K=1\) by both marginal mixture approximation and temporal variance tracking, so \(\Pr(\mathrm{BIC}_2 &lt; \mathrm{BIC}_1) \to 1\) as \(T \to \infty\).
+<br>(b) Let \(I_1 = \{\sigma_t \le c\}\) and \(I_2 = \{\sigma_t &gt; c\}\) denote the threshold partition minimizing the 2-state KL divergence. The pseudo-true transition probabilities inherit the continuity of \(\sigma_t\): \(p_{ii}^* \approx \Pr(\sigma_{t+1} \in I_i \mid \sigma_t \in I_i) \to 1\) as the daily innovation variance of \(\sigma_t\) shrinks relative to its stationary spread.</div>
+<p>Proof in Appendix A. Proposition 1 explains the central illusion in applied regime modeling. Neither a massive likelihood-ratio statistic (\(\Delta\ell_{21} &gt; 100\)) nor a 0.97 transition diagonal distinguishes a discrete regime switch from a smooth diffusion crossing an arbitrary volatility threshold.</p>
+
+<div class="prop"><b>Proposition 2 (multi-scale state proliferation and boundary instability).</b> Under a strictly continuous volatility distribution \(p(\sigma)\) with unbounded support (such as Heston's Gamma or rough log-volatility's log-normal stationary law), the Kullback&ndash;Leibler divergence between \(p(\sigma)\) and a \(K\)-point discrete approximation decreases strictly with every added state \(K\) (\(\inf_{Q_K} D_{\mathrm{KL}}(p \,\|\, Q_K) &gt; \inf_{Q_{K+1}} D_{\mathrm{KL}}(p \,\|\, Q_{K+1}) &gt; 0\)). Therefore:
+<br>(a) As sample size \(T \to \infty\), BIC selects \(K^*(T) \to \infty\) on continuous volatility processes, splitting a unimodal density into progressively finer quantile bands, whereas on a true \(K_0\)-state Markov-switching process \(K^*(T) \to K_0\) almost surely.
+<br>(b) Under a continuous unimodal density, the 2-state KL-optimal cutpoint \(c^*\) sits in a region of high density \(p(c^*) &gt; 0\), making sample Viterbi assignments sensitive to window shifts and temporal aggregation. Under a well-separated discrete 2-state process, the cutpoint sits in a low-density trough between modes, stabilizing labels across windows and frequencies.</div>
+
+<div class="prop"><b>Proposition 3 (distributional and dwell-time identifiability signatures).</b> Compare a true 2-state Markov-switching process (\(\sigma_H / \sigma_L = \rho_\sigma &gt; 1\)) against a continuous volatility diffusion:
+<br>(a) <i>Log realized-variance modality:</i> For \(M\)-bar intraday realized variance \(\widehat{\mathrm{RV}}_t = \sigma_t^2 \chi^2_M / M\), \(\log \widehat{\mathrm{RV}}_t = \log \sigma_t^2 + \eta_t\) with \(\mathrm{Var}(\eta_t) \approx 2/M\). Under rough log-volatility, \(\log \sigma_t^2\) is Gaussian, so \(\log \widehat{\mathrm{RV}}_t\) is strictly unimodal for every \(M\). Under discrete 2-state switching, \(\log \widehat{\mathrm{RV}}_t\) is a two-component mixture separated by \(2\ln\rho_\sigma\); once \(2\ln\rho_\sigma &gt; 2\sqrt{2/M}\) (for \(M=78\), \(\rho_\sigma &gt; 1.17\)), the density becomes strictly bimodal, detectable by Hartigan's dip statistic [8].
+<br>(b) <i>Dwell-time dispersion:</i> In a discrete Markov chain, sojourn times in state \(i\) follow a geometric distribution with coefficient of variation \(\mathrm{CV}_i = \sqrt{p_{ii}} \in (0.9, 1.0)\). For a continuous diffusion (especially rough volatility with \(H &lt; 0.5\)), sample paths oscillate rapidly across any interior threshold \(c^*\), generating an excess of 1&ndash;3 day flickers alongside long excursions and driving dwell-time \(\mathrm{CV} &gt; 1\).</div>
+
+<div class="prop"><b>Proposition 4 (limits of daily-return bootstraps and necessity of intraday variance).</b> Replacing the homoskedastic \(K=1\) null with a fitted Markovian GARCH(1,1) parametric bootstrap removes false rejections on smooth Markovian diffusions (Heston) where volatility autocorrelation decays exponentially, but still rejects non-Markovian rough volatility (\(H &lt; 0.5\)) whose rapid bursts exceed GARCH(1,1) kurtosis. Consequently, daily returns alone leave rough volatility and discrete switching nearly observationally equivalent; clean identifiability requires either high-frequency realized variance (Proposition 3a) or boundary-stability invariance across windows (Proposition 2b).</div>
+
+<h2>4&nbsp;&nbsp;Simulation benchmark: spurious regimes across detectors</h2>
+<h3>4.1&nbsp;&nbsp;False discovery, fake persistence, and detector agreement</h3>
+<p>We simulate 40 independent paths of length \(T = \) 1,260 trading days (five years) for each of the five DGPs and run all three detectors on every path. Table 1 and Figure 1 summarize the outcome.</p>
+
+<p class="tcap"><b>Table 1.</b> Regime-detector outputs across five data-generating processes (40 paths per DGP, \(T = \) 1,260 days)</p>
+<table>
+<thead><tr><th class="l">DGP</th><th>BIC \(K\ge 2\)</th><th>Mean \(K^*\)</th><th>HMM \(\hat{p}_{ii}\)</th><th>BOCPD / 1k</th><th>\(W_1\) sil / pers</th><th>ARI (win)</th><th>Dwell CV</th><th>Log-RV dip</th></tr></thead>
+<tbody>
+<tr><td class="l">IID Gaussian (null)</td><td>0%</td><td>1.00</td><td>0.931</td><td>19.0</td><td>0.28 / 0.78</td><td>0.32</td><td>0.08</td><td>0.0053</td></tr>
+<tr><td class="l">GARCH(1,1) (cont.)</td><td>95%</td><td>1.98</td><td>0.978</td><td>10.2</td><td>0.31 / 0.84</td><td>0.71</td><td>0.84</td><td>0.0054</td></tr>
+<tr><td class="l">Heston SV (cont.)</td><td>100%</td><td>3.05</td><td>0.974</td><td>8.8</td><td>0.41 / 0.92</td><td>0.76</td><td>1.10</td><td>0.0065</td></tr>
+<tr><td class="l">Rough Vol, H = 0.12 (cont.)</td><td>100%</td><td>2.17</td><td>0.899</td><td>12.4</td><td>0.30 / 0.86</td><td>0.64</td><td>1.14</td><td>0.0055</td></tr>
+<tr><td class="l">True 2-state MS</td><td>100%</td><td>2.00</td><td>0.967</td><td>9.0</td><td>0.51 / 0.92</td><td>0.98</td><td>1.08</td><td>0.0818</td></tr>
+</tbody></table>
+<p class="tnote">HMM \(\hat{p}_{ii}\) is the mean transition diagonal of the 2-state HMM. BOCPD / 1k is detected change points per 1,000 days. \(W_1\) sil / pers reports Wasserstein-1 \(k\)-means silhouette score and cluster persistence. ARI (win) is split-window overlap stability (740 days).</p>
+
+<p>On the IID control, BIC correctly stays at \(K^* = 1\) (0% select \(K \ge 2\)) and BOCPD fires only 19.0 alarms per 1,000 days. On every continuous volatility process, however, all three detectors manufacture convincing regimes. BIC selects \(K \ge 2\) on 95% of GARCH(1,1) paths, 100% of Heston paths, and 100% of rough-volatility paths. Worse, the estimated 2-state HMM transition matrices are indistinguishable from genuine Markov switching: mean self-transition probability \(\hat{p}_{ii}\) is 0.978 for GARCH, 0.974 for Heston, and 0.899 for rough volatility, sitting right alongside 0.967 for the true 2-state Markov-switching process (Figure 1b). BOCPD exhibits the same failure, flagging 10.2 to 12.4 change points per 1,000 days on continuous paths with zero structural breaks (versus 9.0 on true switching), and Wasserstein-1 \(k\)-means returns cluster persistence of 0.84&ndash;0.86 (versus 0.92 for TrueMS).</p>
+
+<figure><img src="figs/f1_spurious.png" alt="Figure 1"><figcaption><b>Figure 1.</b> Spurious regime discovery on continuous volatility processes (40 paths per DGP, \(T = \) 1,260). (a) Distribution of BIC-selected state count \(K^* \in \{1,2,3,4\}\). (b) Mean 2-state HMM self-transition probability \(\hat{p}_{ii}\) (\(\pm 1\) sd) and Wasserstein-1 \(k\)-means persistence.</figcaption></figure>
+
+<h3>4.2&nbsp;&nbsp;Multi-scale state proliferation with sample length</h3>
+<p>Proposition 2(a) predicts that continuous volatility never settles on a fixed state count as \(T\) grows. Figure 2 tracks BIC-selected \(K^*\) across \(T \in \{250, 500, 1{,}000, 2{,}000, 3{,}500\}\) trading days (20 paths per cell). True 2-state Markov switching converges cleanly to its true order: mean \(K^*\) moves from 1.85 at \(T=250\) to 2.00 at \(T=1{,}000\) and 2.00 at \(T=3{,}500\) (with only 0% selecting \(K \ge 3\)). By contrast, continuous volatility proliferates states monotonically: by \(T = 3{,}500\), mean \(K^*\) reaches 2.20 on GARCH (20% with \(K \ge 3\)), 3.90 on Heston (100% with \(K \ge 3\)), and 2.80 on rough volatility (80% with \(K \ge 3\)). A detector whose "number of market regimes" grows whenever you extend the backtest is slicing a continuous distribution, not discovering discrete states.</p>
+
+<figure><img src="figs/f2_horizon.png" alt="Figure 2"><figcaption><b>Figure 2.</b> Horizon scaling of BIC order selection (20 paths per DGP and sample length \(T\)). (a) Mean BIC-selected state count \(K^*\). (b) Fraction of paths selecting \(K^* \ge 3\).</figcaption></figure>
+
+<h3>4.3&nbsp;&nbsp;Path anatomy, label instability, and dwell-time flickers</h3>
+<p>Figure 3 contrasts representative 1,260-day paths of rough volatility and true 2-state Markov switching. On rough volatility (Figure 3a), log realized variance wanders continuously without discrete plateaus; the 2-state HMM places a horizontal cut through the middle of the distribution, creating artificial switches whenever the curve grazes the boundary. On TrueMS (Figure 3b), the HMM recovers the latent state cleanly (mean ARI against ground truth 0.84).</p>
+
+<figure><img src="figs/f3_paths.png" alt="Figure 3"><figcaption><b>Figure 3.</b> Representative 1,260-day paths of daily \(\log(\widehat{\mathrm{RV}}_t)\) shaded with 2-state HMM Viterbi high-volatility assignments. (a) Continuous rough volatility (\(H=0.12\)). (b) True 2-state Markov switching (bottom track shows latent truth).</figcaption></figure>
+
+<p>Figure 4 quantifies the resulting geometric differences across all DGPs alongside four historical markets. Shifting the estimation window by 260 days (comparing Viterbi assignments over the 740-day overlap) yields mean ARI of 0.98 on TrueMS, but drops to 0.76 on Heston and 0.64 on rough volatility. Aggregating returns from 1-day to 5-day blocks drops agreement further: 0.51 on TrueMS versus 0.42 on Heston and 0.24 on rough volatility. Dwell-time geometry tells the same story (Figure 4b): TrueMS run lengths stay close to the memoryless geometric benchmark (mean CV 1.08, with 4% of runs lasting \(\le 3\) days), whereas rough volatility and GARCH show elevated dispersion (CV 1.14 and 0.84).</p>
+
+<figure><img src="figs/f4_stability.png" alt="Figure 4"><figcaption><b>Figure 4.</b> Regime stability and dwell-time dispersion across simulated DGPs (40-path means) and historical daily markets (2000&ndash;2014). (a) Split-window ARI and 1-day versus 5-day aggregation ARI. (b) Viterbi run-length coefficient of variation versus the memoryless geometric benchmark (1.0).</figcaption></figure>
+
+<h2>5&nbsp;&nbsp;Identifiability benchmark: separating switching from continuous volatility</h2>
+<p>We evaluate five diagnostics on a balanced test set of 90 simulated 1,260-day paths (30 TrueMS positive paths against 30 Heston and 30 rough-volatility negative paths), calibrating each diagnostic's 5% false-positive threshold empirically on the continuous nulls. For the parametric-bootstrap test, we fit GARCH(1,1) by Gaussian QMLE on each path and simulate 20 bootstrap replicates to compute the standardized excess HMM gain \(z_{\text{boot}}\).</p>
+
+<p class="tcap"><b>Table 2.</b> Discrimination between true 2-state Markov switching and continuous volatility (Heston + RoughVol, 90 test paths)</p>
+<table>
+<thead><tr><th class="l">Diagnostic</th><th>AUROC</th><th>Power @ 5% FPR</th><th class="l">Mechanism tested</th></tr></thead>
+<tbody>
+<tr><td class="l">Log-RV Sarle BC</td><td>1.000</td><td>100%</td><td class="l">Skewness-kurtosis bimodality of log(RV)</td></tr>
+<tr><td class="l">Log-RV Hartigan dip</td><td>1.000</td><td>100%</td><td class="l">L-inf distance of log(RV) from unimodality</td></tr>
+<tr><td class="l">Split-window Viterbi ARI</td><td>0.933</td><td>60%</td><td class="l">State boundary invariance across windows</td></tr>
+<tr><td class="l">GARCH(1,1) bootstrap LR (z)</td><td>0.725</td><td>0%</td><td class="l">Excess daily HMM gain over GARCH null</td></tr>
+<tr><td class="l">Naive HMM Delta-LL</td><td>0.706</td><td>0%</td><td class="l">Unadjusted 2-state vs. 1-state gain</td></tr>
+<tr><td class="l">Dwell-time CV (inverted)</td><td>0.609</td><td>10%</td><td class="l">Geometric run lengths vs. continuous flickers</td></tr>
+</tbody></table>
+<p class="tnote">Power @ 5% FPR measures TrueMS detection rate above the empirical 95th percentile of the continuous null paths (Heston and RoughVol combined).</p>
+
+<p>Table 2 and Figure 5(a) establish a sharp identification hierarchy. On daily returns alone, likelihood-based HMM tests fail to separate discrete switching from continuous rough volatility. Naive HMM log-likelihood improvement (\(\Delta\ell_{21}\)) achieves AUROC 0.706 with 0% power at 5% empirical false-positive rate. Upgrading the null to a GARCH(1,1) parametric bootstrap removes false positives on smooth Markovian Heston (mean \(z_{\text{boot}} =\) +0.14, 0% rejected at \(p&lt;0.05\)), yet fails against continuous rough volatility: rough volatility bursts exceed Markovian GARCH(1,1), yielding mean \(z_{\text{boot}} =\) +3.99 (50% rejected), matching TrueMS (mean \(z_{\text{boot}} =\) +3.23, 50% rejected). Across the combined continuous null (Heston and rough volatility), the daily GARCH bootstrap reaches AUROC 0.725 and 0% power at 5% size.</p>
+<p>Breaking that observational equivalence requires either high-frequency variance or boundary stability. Conditioning on 5-minute daily realized volatility resolves the problem decisively: both <b>Sarle's bimodality coefficient</b> (AUROC 1.000, 100% power) and the <b>Hartigan unimodal dip statistic on \(\log(\widehat{\mathrm{RV}}_t)\)</b> (AUROC 1.000, 100% power) separate discrete switching cleanly (Figure 5b: mean dip 0.0818 on TrueMS versus 0.0065 on Heston and 0.0055 on rough volatility). When intraday bars are unavailable, <b>split-window Viterbi ARI</b> is the strongest daily-only diagnostic (AUROC 0.933, 60% power), because discrete-state boundaries remain stable across shifted samples whereas continuous quantile cuts drift.</p>
+
+<figure><img src="figs/f5_identifiability.png" alt="Figure 5"><figcaption><b>Figure 5.</b> Identifiability benchmark separating TrueMS from continuous Heston and rough volatility (90 test paths). (a) AUROC and detection power at 5% empirical false-positive rate across five diagnostics. (b) Hartigan dip statistic on daily \(\log(\widehat{\mathrm{RV}}_t)\) across all simulated DGPs and historical SPX 5-minute RV (2006&ndash;2014).</figcaption></figure>
+
+<h2>6&nbsp;&nbsp;Historical market audit (2000&ndash;2014)</h2>
+<p>We apply the full diagnostic suite to four liquid asset classes over 2000&ndash;2014: US equities (SPY, 3,772 days), long-duration Treasuries (TLT, 3,128 days), gold (GLD, 2,546 days), and spot FX (EURUSD, 4,505 days), plus 5-minute intraday SPX realized volatility (2,239 days, 2006-01-06&ndash;2014-12-31). Table 3 and Figure 6 report the results.</p>
+
+<p class="tcap"><b>Table 3.</b> Historical daily market audit (2000&ndash;2014): naive HMM fits versus GARCH(1,1) parametric bootstrap (40 draws per series)</p>
+<table>
+<thead><tr><th class="l">Market</th><th>Days</th><th>BIC \(K^*\)</th><th>HMM \(\hat{p}_{ii}\)</th><th>Obs vs. GARCH \(\Delta\ell_{21}\)</th><th>Boot \(p\)</th><th>ARI (win / freq)</th><th>Dwell CV</th></tr></thead>
+<tbody>
+<tr><td class="l">SPY (2000&ndash;2014)</td><td>3,772</td><td>4</td><td>0.987</td><td>746.0 vs. 492.8</td><td>0.10</td><td>0.99 / 0.56</td><td>1.79</td></tr>
+<tr><td class="l">TLT (2002&ndash;2014)</td><td>3,128</td><td>3</td><td>0.992</td><td>245.0 vs. 154.4</td><td>0.10</td><td>0.94 / 0.49</td><td>1.35</td></tr>
+<tr><td class="l">GLD (2004&ndash;2014)</td><td>2,546</td><td>3</td><td>0.984</td><td>251.1 vs. 119.5</td><td>0.03</td><td>0.98 / 0.51</td><td>0.77</td></tr>
+<tr><td class="l">EURUSD (2000&ndash;2014)</td><td>4,505</td><td>3</td><td>0.994</td><td>259.6 vs. 229.1</td><td>0.33</td><td>0.90 / 0.82</td><td>1.16</td></tr>
+</tbody></table>
+<p class="tnote">Obs vs. GARCH \(\Delta\ell_{21}\) compares the observed 2-state over 1-state log-likelihood gain against the mean gain on 40 GARCH(1,1) parametric-bootstrap replicates fitted to each series.</p>
+
+<p>On naive criteria, every market looks decisively regime-switching: BIC selects \(K^* = \) 4 on SPY, 3 on TLT, 3 on GLD, and 3 on EURUSD, with 2-state self-transition probabilities between 0.984 and 0.994 and raw \(\Delta\ell_{21}\) gains of 251.1 to 746.0. Under the GARCH(1,1) parametric bootstrap (Figure 6a), three of the four markets fail to reject a continuous GARCH null at the 5% level: SPY (746.0 vs. 492.8, \(z =\) +1.07, \(p =\) 0.10), TLT (245.0 vs. 154.4, \(z =\) +1.21, \(p =\) 0.10), and EURUSD (259.6 vs. 229.1, \(z =\) +0.25, \(p =\) 0.33). Only GLD rejects GARCH(1,1) at 5% (251.1 vs. 119.5, \(z =\) +2.38, \(p =\) 0.03); as Section 5 showed, rejecting Markovian GARCH(1,1) on daily returns alone cannot separate rough or jump volatility from genuine switching without intraday realized variance. Across all four markets, BIC picks \(K^* = 3\text{--}4\) on 2,500&ndash;4,500 day samples (matching continuous-volatility proliferation in Figure 2), and SPY, TLT, and EURUSD show elevated dwell-time over-dispersion (CV 1.79, 1.35, and 1.16).</p>
+
+<figure><img src="figs/f6_real_dev.png" alt="Figure 6"><figcaption><b>Figure 6.</b> Historical market identifiability audit. (a) Observed 2-state HMM log-likelihood gain versus 40-draw GARCH(1,1) parametric-bootstrap distribution (\(\pm 1.65\) sd) across SPY, TLT, GLD, and EURUSD (2000&ndash;2014). (b) Empirical density of historical SPX 5-minute \(\log(\widehat{\mathrm{RV}}_t)\) (2,239 days, 2006&ndash;2014) overlaid with a unimodal Gaussian fit.</figcaption></figure>
+
+<p>High-frequency realized variance confirms this directly (Figure 6b). Across 2,239 trading days of SPX 5-minute bars (2006-01-06&ndash;2014-12-31, spanning both the 2008 financial crisis and the 2012&ndash;2014 low-volatility expansion), daily \(\log(\widehat{\mathrm{RV}}_t)\) shows no bimodality: its Hartigan dip statistic is 0.0046 (unimodal Gaussian \(p =\) 0.17), its Sarle bimodality coefficient is 0.385 (well below the 0.555 uniform threshold), its skewness and kurtosis are 0.69 and 3.82, and its log-variance variogram yields a rough Hurst exponent of \(\hat{H} =\) 0.17 (consistent with Gatheral, Jaisson, and Rosenbaum [7]). Even across one of the largest volatility episodes in modern history, realized equity variance forms a single unimodal, continuous rough distribution rather than two separated discrete modes.</p>
+
+<h2>7&nbsp;&nbsp;Discussion and limitations</h2>
+<p><b>Practical utility versus ontological claims.</b> Finding that markets lack discrete volatility states does not mean HMMs or \(W_1\) clusters are useless as engineering approximations. A 2- or 3-state HMM can serve as a convenient nonparametric filter or volatility discretizer when a downstream risk system requires discrete buckets. The mistake is treating the fitted states as real structural regimes, interpreting \(\hat{p}_{ii} = 0.97\) as proof of regime persistence, or conditioning fragile out-of-sample strategy parameters on Viterbi boundaries that shift whenever the lookback window or return frequency changes (Figure 4a).</p>
+<p><b>Limitations.</b> Four boundaries qualify our results. First, our positive control uses a 2-state volatility-only Markov switch (\(\sigma_H/\sigma_L = 2.8\)); weak discrete switches (\(\rho_\sigma &lt; 1.3\)) or mean-only switches (small drift shifts with constant variance) are harder to detect by log-RV bimodality, though mean-only regimes in equity returns are notoriously unidentifiable at daily horizons anyway. Second, real markets contain rare exogenous jumps (e.g., March 2020 or central-bank shocks) that sit outside pure diffusion models; a continuous stochastic-volatility-plus-jumps process (SVJ) can create right-tail skewness without generating a discrete second mode. Third, our GARCH(1,1) parametric bootstrap uses symmetric Gaussian innovations; asymmetric leverage-effect models (GJR-GARCH or EGARCH) would provide an even tighter continuous null on equities. Fourth, our historical sample covers 2000&ndash;2014; extending the identical identifiability test to post-2015 high-frequency chains (including 0DTE-era volatility) is a direct empirical follow-up.</p>
+
+<h2>8&nbsp;&nbsp;Conclusion</h2>
+<p>Standard regime-switching diagnostics fail to distinguish discrete market states from continuous stochastic volatility. Gaussian HMMs, Bayesian online change-point detectors, and Wasserstein-1 clustering all report persistent, statistically significant regimes on continuous GARCH, Heston, and rough-volatility paths that contain zero discrete switches, and BIC proliferates states indefinitely as sample length grows. Even a daily-return GARCH(1,1) parametric bootstrap cannot separate non-Markovian rough volatility from discrete Markov switching. Clean regime identification requires testing the modality of high-frequency log realized variance or verifying split-window boundary stability. On historical daily SPY, TLT, and EURUSD returns (2000&ndash;2014), continuous GARCH(1,1) accounts for the HMM likelihood gain, and historical SPX 5-minute log realized variance (2006&ndash;2014) is unimodal and rough. What regime detectors call "market regimes" in equity and macro returns are largely quantile partitions of continuous volatility.</p>
+
+<h2>Appendix A&nbsp;&nbsp;Proofs</h2>
+<p><b>Proposition 1.</b> Because \(\sigma_t^2\) is non-degenerate, Jensen's inequality gives \(\mathbb{E}[r_t^4] = 3\,\mathbb{E}[\sigma_t^4] &gt; 3(\mathbb{E}[\sigma_t^2])^2\), so the marginal return density \(p(r) = \int \phi(r; 0, \sigma^2)\,dF(\sigma)\) has strictly positive excess kurtosis and \(D_{\mathrm{KL}}(p \,\|\, \mathcal{N}(0, \bar{\sigma}^2)) &gt; 0\). Splitting the support of \(\sigma\) at any interior threshold \(c\) into \(I_1 = \{\sigma \le c\}\) and \(I_2 = \{\sigma &gt; c\}\) with conditional variances \(v_1 &lt; \bar{\sigma}^2 &lt; v_2\) yields a 2-component Gaussian mixture \(q_2\) with strictly lower KL divergence from \(p\) than \(\mathcal{N}(0, \bar{\sigma}^2)\) (by convexity of \(-\ln v + \sigma^2/v\) around \(\bar{\sigma}^2\)). Allowing \(p_{11} = \Pr(\sigma_{t+1} \in I_1 \mid \sigma_t \in I_1) &gt; \Pr(\sigma_t \in I_1)\) adds a strictly non-negative Markov mutual information term \(\Delta I &gt; 0\) whenever \(\mathrm{Corr}(\sigma_t^2, \sigma_{t-1}^2) &gt; 0\). Hence the pseudo-true log-likelihood per observation satisfies \(\ell_2^* - \ell_1^* &gt; 0\). Because the BIC penalty grows as \(O(\ln T)\) while the log-likelihood gap grows as \(O(T)\), \(\Pr(\mathrm{BIC}_2 &lt; \mathrm{BIC}_1) \to 1\). \(\square\)</p>
+<p><b>Proposition 2.</b> For any continuous density \(f(\sigma)\) with unbounded support and any finite \(K\)-point discrete mixture \(q_K\), the marginal likelihood divergence \(\epsilon_K = \inf_{q_K} D_{\mathrm{KL}}(p \,\|\, q_K)\) is strictly positive and strictly decreasing in \(K\) (splitting any component with positive conditional variance strictly reduces KL divergence). For fixed \(K &lt; K'\), the log-likelihood difference grows as \(T(\epsilon_K - \epsilon_{K'}) \gg \Delta p \ln T\), so \(\Pr(K^*(T) \ge K') \to 1\) for every finite \(K'\). Conversely, for a true \(K_0\)-state Markov-switching process, \(\epsilon_K = 0\) for all \(K \ge K_0\), so the Wilks/Davies \(O_p(1)\) likelihood gain is dominated by the \(O(\ln T)\) BIC penalty and \(K^*(T) \to K_0\) in probability. \(\square\)</p>
+<p><b>Proposition 3.</b> (a) Writing \(\log \widehat{\mathrm{RV}}_t = \log \sigma_t^2 + \log(\chi^2_M / M)\), the noise \(\eta_t = \log(\chi^2_M / M)\) is log-concave (unimodal) with variance \(\psi_1(M/2) \approx 2/M\). Under rough log-volatility, \(\log \sigma_t^2\) is Gaussian (log-concave), and by Pr&eacute;kopa's theorem the convolution of two log-concave densities is strictly log-concave and unimodal for all \(M\). Under discrete 2-state switching with \(\sigma_H/\sigma_L = \rho_\sigma\), the distribution is a two-component mixture of shifted \(\eta_t\) densities separated by \(2\ln\rho_\sigma\); by the Gaussian-approximation threshold for equal-variance mixtures, strict bimodality holds once separation exceeds \(2\mathrm{sd}(\eta_t) \approx 2\sqrt{2/M}\). (b) In a discrete Markov chain, run length \(L_i \sim \mathrm{Geom}(1 - p_{ii})\) has mean \(1/(1-p_{ii})\) and variance \(p_{ii}/(1-p_{ii})^2\), so \(\mathrm{CV} = \sqrt{p_{ii}} &lt; 1\). \(\square\)</p>
+
+<h2>References</h2>
+<ol class="refs">
+<li>Hamilton, J. D. (1989). A new approach to the economic analysis of nonstationary time series and the business cycle. <i>Econometrica</i>, 57(2), 357&ndash;384.</li>
+<li>Ang, A., &amp; Timmermann, A. (2012). Regime changes and financial markets. <i>Annual Review of Financial Economics</i>, 4, 313&ndash;337.</li>
+<li>Adams, R. P., &amp; MacKay, D. J. C. (2007). Bayesian online changepoint detection. arXiv:0710.3742.</li>
+<li>Horvath, B., Issa, Z., &amp; Muguruza, A. (2021). Clustering market regimes using the Wasserstein distance. arXiv:2110.11848.</li>
+<li>Bollerslev, T. (1986). Generalized autoregressive conditional heteroskedasticity. <i>Journal of Econometrics</i>, 31(3), 307&ndash;327.</li>
+<li>Heston, S. L. (1993). A closed-form solution for options with stochastic volatility with applications to bond and currency options. <i>Review of Financial Studies</i>, 6(2), 327&ndash;343.</li>
+<li>Gatheral, J., Jaisson, T., &amp; Rosenbaum, M. (2018). Volatility is rough. <i>Quantitative Finance</i>, 18(6), 933&ndash;949.</li>
+<li>Hartigan, J. A., &amp; Hartigan, P. M. (1985). The dip test of unimodality. <i>Annals of Statistics</i>, 13(1), 70&ndash;84.</li>
+<li>Bennedsen, M., Lunde, A., &amp; Pakkanen, M. S. (2022). Decoupling the short- and long-term behavior of stochastic volatility. <i>Journal of Financial Econometrics</i>, 20(5), 961&ndash;1006.</li>
+<li>Andersen, T. G., Bollerslev, T., Diebold, F. X., &amp; Ebens, H. (2001). The distribution of realized stock return volatility. <i>Journal of Financial Economics</i>, 61(1), 43&ndash;76.</li>
+<li>Hansen, B. E. (1992). The likelihood ratio test under nonstandard conditions: testing the Markov switching model of GNP. <i>Journal of Applied Econometrics</i>, 7(S1), S61&ndash;S82.</li>
+<li>Klaassen, F. (2002). Improving GARCH volatility forecasts with regime-switching GARCH. <i>Empirical Economics</i>, 27, 363&ndash;394.</li>
+</ol>
+</body>
+</html>

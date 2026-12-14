@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memory or Reasoning?</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]});"></script>
+<style>
+  @page { size: A4; margin: 22mm 22mm 24mm 22mm; }
+  html { background: #fff; }
+  body { font-family: Cambria, "Times New Roman", Georgia, serif; font-size: 10.6pt; line-height: 1.42;
+         color: #111; max-width: 166mm; margin: 0 auto; text-align: justify; hyphens: auto; }
+  h1 { font-size: 19pt; line-height: 1.2; text-align: center; margin: 0 0 4pt; font-weight: 600; }
+  .subtitle { text-align: center; font-size: 11.5pt; font-style: italic; margin: 0 0 8pt; color: #333; }
+  .byline { text-align: center; font-size: 11pt; margin: 0 0 4pt; letter-spacing: .02em; }
+  .note { text-align: center; font-size: 8.8pt; color: #555; margin: 0 0 14pt; }
+  .abstract { margin: 0 8mm 14pt; font-size: 9.8pt; }
+  .abstract h2 { text-align: center; font-size: 10.5pt; margin: 0 0 4pt; text-transform: uppercase; letter-spacing: .08em; }
+  .kw { font-size: 9pt; margin-top: 6pt; }
+  h2 { font-size: 12.5pt; margin: 16pt 0 5pt; font-weight: 600; }
+  h3 { font-size: 10.8pt; margin: 11pt 0 3pt; font-weight: 600; font-style: italic; }
+  p { margin: 0 0 6pt; }
+  figure { margin: 10pt 0 12pt; page-break-inside: avoid; break-inside: avoid; }
+  figure img { width: 90%; display: block; margin: 0 auto; }
+  figcaption { font-size: 8.9pt; line-height: 1.35; margin-top: 4pt; color: #222; }
+  figcaption b { font-weight: 600; }
+  .prop { margin: 8pt 0; padding: 6pt 9pt; border-left: 2.5pt solid #3b5ba5; background: #f6f7fa; page-break-inside: avoid; }
+  .prop b:first-child { font-variant: small-caps; }
+  table { border-collapse: collapse; margin: 8pt auto 4pt; font-size: 9pt; page-break-inside: avoid; }
+  th, td { padding: 2.5pt 8pt; text-align: right; }
+  th { border-bottom: .8pt solid #111; font-weight: 600; }
+  thead tr:first-child th { border-top: 1.2pt solid #111; }
+  tbody tr:last-child td { border-bottom: 1.2pt solid #111; }
+  td:first-child, th:first-child { text-align: left; }
+  td.l, th.l { text-align: left; }
+  .tcap { font-size: 8.9pt; text-align: center; margin: 10pt 0 2pt; }
+  .tnote { font-size: 8.4pt; color: #333; margin: 2pt 6mm 10pt; }
+  .pos { color: #1e6e50; } .neg { color: #b03a2e; }
+  ol.refs { font-size: 8.9pt; padding-left: 16pt; } ol.refs li { margin-bottom: 3pt; text-align: left; }
+  a { color: #23408f; text-decoration: none; }
+  .katex { font-size: 1.02em; }
+  .katex-display { margin: 6pt 0; }
+  .eq { display: flex; align-items: center; } .eq > div { flex: 1; } .eq .n { flex: 0 0 26pt; text-align: right; font-size: 9.6pt; }
+</style>
+<style>
+  @media screen {
+    body { padding: 0 18px 48px; }
+    .pr-nav {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 0 10px; margin: 0 0 18px;
+      border-bottom: 1px solid #e2e2e2;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13px; color: #555;
+    }
+    .pr-nav a { color: #23408f; text-decoration: none; }
+    .pr-nav a:hover { text-decoration: underline; }
+    .pr-nav-links { display: flex; align-items: center; gap: 14px; }
+    .pr-pill {
+      display: inline-block; padding: 3px 9px; border-radius: 4px;
+      border: 1px solid #d0d7e2; background: #f6f8fb; color: #23408f;
+      font-weight: 500;
+    }
+    .pr-pill:hover { background: #eaf0f9; text-decoration: none !important; }
+  }
+  @media print {
+    .pr-nav { display: none !important; }
+  }
+</style>
+</head>
+<body>
+<nav class="pr-nav" aria-label="Paper navigation"><a href="../../">&larr; Personal Research</a><div class="pr-nav-links"><a class="pr-pill" href="llm_temporal_contamination.pdf">PDF (1.5 MB)</a> <a href="https://github.com/qwkw/Personal-Research/tree/main/papers/llm_temporal_contamination">GitHub</a></div></nav>
+
+
+<h1>Memory or Reasoning?</h1>
+<p class="subtitle">Identifying temporal contamination in financial language models, and why anonymization and cutoff splits fail</p>
+<p class="byline">@negvol &middot; 2026</p>
+<p class="note">Working paper. An identification theory, Monte Carlo study, and empirical re-identification audit on 520 US equities (2005-01-04 to 2014-12-31). No live language-model inference is simulated as empirical evidence.</p>
+
+<div class="abstract">
+<h2>Abstract</h2>
+<p>Financial forecasting papers evaluate pretrained large language models (LLMs) on historical filings, earnings calls, and news from periods inside the models' pretraining windows. To rule out look-ahead memorization, authors rely on two checks: masking company names and dates (anonymization) or comparing accuracy before and after the model's knowledge cutoff. We show that both checks fail structurally. First, on 20,280 historical stock-quarters across 520 US equities (2005-01-04&ndash;2014-12-31), stripping names, tickers, and dates leaves strong numerical fingerprints: a blind nearest-neighbor search on a 5-day return snippet rounded to 0.1% recovers the exact stock and quarter 99.7% of the time (99.6% for a 20-day snippet rounded to 1.0%, and 98.9% for a four-number quarterly summary table). Breaking those fingerprints requires adding 20&ndash;50% standard-deviation noise, which degrades the financial signal itself. Second, because pretraining corpora disproportionately cover crashes and blowouts, salience-weighted memorization inflates portfolio Sharpe ratios super-linearly: a zero-skill coin flip (\(p_R = 0.50\)) that memorizes 5% of historical events earns an annualized Sharpe of 0.39 under uniform memorization, 1.29 under quadratic salience, and 1.77 under top-tail memorization (a 4.6&times; multiplier). Third, pre-versus-post cutoff splits conflate contamination with market regime shifts: a 4-percentage-point shift in baseline predictability triggers false contamination alarms 27% of the time on a clean model and masks 10% contamination in 5%-detection territory. Fourth, we derive an exact 2&times;2 factorial counterfactual-anonymization estimator that pairs entity masking with sign-flipped financial prompts. It identifies total contamination \(\lambda\), residual fingerprinting \(\rho_{\text{reid}}\), and uncontaminated reasoning accuracy \(p_R\) in closed form (56.0% vs. true 56% even under 20% contamination and 60% re-identification), and remains unbiased after post-cutoff calibration when flipped prompts incur a fluency penalty. Finally, strictly post-cutoff audits face a severe power barrier: under realistic earnings-date clustering (\(D_{\text{eff}} = 3\text{--}6\)), distinguishing genuine reasoning (\(p_R = 0.53\), IC = 0.06) from noise at 80% power requires 5,146 to 10,292 post-cutoff events, far above the 200&ndash;800 samples typical in published studies.</p>
+<p class="kw"><b>Keywords:</b> large language models, temporal contamination, look-ahead bias, entity anonymization, numerical fingerprinting, counterfactual evaluation, financial forecasting, statistical power</p>
+</div>
+
+<h2>1&nbsp;&nbsp;Introduction</h2>
+<p>Pretrained language models are now routinely backtested on historical corporate disclosures, earnings transcripts, and news headlines to forecast stock returns, earnings surprises, and credit events [1, 2, 3]. Many of these studies report directional accuracy between 55% and 65% and annualized long-short Sharpe ratios exceeding 2.0 on samples spanning 2015&ndash;2023. Because foundation models trained on web-scale corpora ingest financial news, SEC filings, analyst commentary, and retrospective summaries through their training cutoffs, any evaluation on historical markets faces temporal contamination: the model can output the correct direction by recalling how the company performed rather than reasoning from the text [4, 5].</p>
+<p>Two standard defenses appear across the literature. The first is <i>entity anonymization</i>: replacing company names, tickers, executive names, and calendar dates with generic placeholders before querying the model [1, 4]. The second is a <i>post-cutoff split</i>: checking whether performance drops after the model's stated knowledge cutoff [2, 5]. Both defenses sound intuitive, yet neither has been subjected to a formal identification analysis.</p>
+<p>This paper analyzes the econometrics of temporal contamination in financial language models and tests whether anonymization and cutoff splits can separate genuine financial reasoning from latent memorization. We make five contributions:</p>
+<ol>
+<li><b>Empirical audit of numerical fingerprinting (Section 4.1).</b> Across 520 US equities and 39 quarters (20,280 stock-quarters, 2005-01-04&ndash;2014-12-31), stripping names and dates leaves stocks uniquely identifiable from brief rounded numbers: 99.7% exact stock-quarter recovery from a 5-day return snippet rounded to 0.1%, 99.6% from a 20-day snippet rounded to 1.0%, and 98.9% from a four-metric quarterly summary table.</li>
+<li><b>Super-linear Sharpe inflation under salience memorization (Section 3.1 and 4.2, Proposition 1).</b> Uniform memorization inflates accuracy linearly, but tail-salient memorization inflates Sharpe ratios super-linearly: memorizing just 5% of top-magnitude events turns a zero-skill coin flip (\(p_R = 0.50\)) into an apparent Sharpe of 1.77 versus 0.39 under uniform memorization.</li>
+<li><b>Regime confounding in cutoff splits (Section 3.2 and 4.3, Proposition 2).</b> Pre-versus-post cutoff contrasts add contamination bias to cross-period changes in market predictability; a 4-percentage-point shift in baseline accuracy generates a 27% false-alarm rate on an uncontaminated model.</li>
+<li><b>Exact 2&times;2 factorial identification (Section 3.3 and 4.4, Proposition 3).</b> Combining entity masking with sign-flipped counterfactual financial prompts identifies total contamination \(\lambda\), residual fingerprinting \(\rho_{\text{reid}}\), and true reasoning accuracy \(p_R\) in closed form, with an over-identifying specification test and post-cutoff de-biasing for prompt fluency penalties.</li>
+<li><b>Post-cutoff power bounds under event clustering (Section 3.4 and 5, Proposition 4).</b> Accounting for cross-sectional return correlation across clustered earnings or macro dates, achieving 80% power to detect realistic financial reasoning (\(p_R = 0.53\), IC = 0.06) requires 5,146 to 10,292 strictly post-cutoff events at \(D_{\text{eff}} = 3\text{--}6\); typical samples of 400 events carry only 17% to 12% power.</li>
+</ol>
+<p>Our empirical component tests numerical re-identifiability directly on real historical equity prices; our contamination, factorial, and power components are controlled mathematical and Monte Carlo studies rather than live API runs on proprietary models. That choice is deliberate: in live closed-weight models, true \(\lambda\), \(\rho_{\text{reid}}\), and \(p_R\) are unobservable, so estimator bias and power can only be verified where ground truth is known. Section 6 states the complete live-model audit protocol this framework requires.</p>
+
+<h2>2&nbsp;&nbsp;A structural model of contaminated evaluation</h2>
+<h3>2.1&nbsp;&nbsp;Reasoning and memorization as a latent mixture</h3>
+<p>Consider a benchmark of \(N\) historical financial items \(i = 1, \dots, N\), each consisting of a text and numerical prompt \(X_i\) (such as an earnings release, 10-Q excerpt, or news summary) tied to entity \(e_i\) at date \(t_i\), with binary directional market outcome \(y_i = \mathrm{sign}(r_i) \in \{-1, +1\}\) and realized return \(r_i\). We model a pretrained model's prediction \(\hat{y}_i \in \{-1, +1\}\) as a latent two-channel mixture:</p>
+<div class="eq"><div>$$\hat{y}_i \;=\; M_i\,y_i \;+\; (1 - M_i)\,\tilde{y}_i(X_i), \qquad M_i \sim \mathrm{Bernoulli}(\lambda_i), \qquad \Pr\big(\tilde{y}_i(X_i) = y_i\big) = p_R.$$</div><span class="n">(1)</span></div>
+<p>Here \(M_i = 1\) indicates that the prompt triggers pretraining recall of entity \(e_i\)'s historical outcome around \(t_i\), occurring with probability \(\lambda_i \in [0,1]\). When recall does not trigger (\(M_i = 0\)), the model relies on genuine financial reasoning \(\tilde{y}_i(X_i)\), which achieves true out-of-sample directional accuracy \(p_R \in [0.5, 1)\) (information coefficient \(\delta_R = 2p_R - 1\)). Strictly after the model's pretraining cutoff \(t_c\), \(\lambda_i = 0\) by construction.</p>
+<p>Equation (1) accommodates two realistic features of web-scale pretraining. First, \(\lambda_i\) need not be uniform across items: major corporate crises, extreme earnings surprises, and mega-cap stocks receive far denser coverage in news and retrospective commentary than quiet small-cap quarters, so \(\lambda_i\) increases with move salience \(|r_i|\). Second, entity anonymization (stripping name, ticker, and calendar date to produce prompt \(X_i^{\text{anon}}\)) does not necessarily drive recall to zero. If unmasked financial numbers or distinctive phrasing still fingerprint \((e_i, t_i)\) with conditional re-identification probability \(\rho_{\text{reid}} \in [0, 1]\), the effective contamination rate under anonymization becomes \(\lambda_i^{\text{anon}} = \rho_{\text{reid}}\,\lambda_i\).</p>
+
+<h3>2.2&nbsp;&nbsp;Sign-flipped counterfactual prompts</h3>
+<p>To break the collinearity between reasoning and recall, define a <i>sign-flipped counterfactual</i> prompt \(X_i^{\text{cf}}\) that holds entity identity and historical period fixed while inverting the directional financial evidence in \(X_i\) (for example, flipping positive revenue growth and raised guidance into equivalent negative growth and lowered guidance, or inverting earnings surprise signs). Under the flipped prompt, the economics reverse so the correct reasoning label becomes \(y_i^{\text{cf}} = -y_i\). A genuine reasoning channel updates its prediction to match \(y_i^{\text{cf}}\) with accuracy \(p_R\) (or \(p_R - \delta_{\text{cf}}\) if counterfactual edits introduce a fluency penalty \(\delta_{\text{cf}} \ge 0\)). A memorization channel anchored to the historical outcome \(y_i\) continues predicting \(y_i = -y_i^{\text{cf}}\), scoring zero on the counterfactual label.</p>
+
+<h2>3&nbsp;&nbsp;Theory</h2>
+<div class="prop"><b>Proposition 1 (linear accuracy bias, super-linear Sharpe inflation).</b> Under mixture (1) with uniform contamination \(\lambda_i = \lambda\), observed directional accuracy is
+$$p_{\text{obs}} \;=\; p_R + \lambda(1 - p_R), \qquad \mathrm{IC}_{\text{obs}} \;=\; \delta_R + \lambda(1 - \delta_R). \qquad (2)$$
+Now suppose returns \(r_i\) are symmetric with finite variance \(\sigma_r^2\) and memorization triggers selectively on the top-\(\lambda\) fraction of absolute moves (\(|r_i| \ge q_{1-\lambda}\)), while \(p_R = 0.50\) (zero reasoning skill). Then the ratio of portfolio Sharpe under top-tail memorization to portfolio Sharpe under uniform memorization is
+$$\frac{S_{\text{tail}}(\lambda)}{S_{\text{unif}}(\lambda)} \;=\; \frac{\mathbb{E}\big[|r|\,\big|\,|r| \ge q_{1-\lambda}\big]}{\mathbb{E}[|r|]} \cdot \sqrt{\frac{1 - \lambda^2 (\mathbb{E}|r|/\sigma_r)^2}{1 - \lambda^2 (\mathbb{E}[|r|\mid |r|\ge q_{1-\lambda}]/\sigma_r)^2}} \;\ge\; \frac{\mathbb{E}\big[|r|\,\big|\,|r| \ge q_{1-\lambda}\big]}{\mathbb{E}[|r|]}. \qquad (3)$$
+For heavy-tailed equity returns (Student-\(t\) with 4 degrees of freedom), this amplification factor exceeds 3.5&times; at \(\lambda = 0.05\) and grows monotonically as \(\lambda \to 0^+\).</div>
+<p>Proof in Appendix A. Proposition 1 highlights why headline accuracy audits understate backtest risk. An author who verifies that directional accuracy drops by "only 2.5 percentage points" post-cutoff (consistent with \(\lambda = 0.05\)) may conclude that contamination is minor. If that 5% recall sits on the largest earnings shocks and crashes, those few memorized events carry a disproportionate share of portfolio P&amp;L and dominate the reported Sharpe ratio.</p>
+
+<div class="prop"><b>Proposition 2 (unidentifiability of single-axis audits).</b>
+<br>(a) <i>Cutoff-split confounding:</i> Let \(p_R^{\text{pre}}\) and \(p_R^{\text{post}}\) denote true reasoning accuracy before and after the knowledge cutoff \(t_c\), with regime shift \(\Delta_{\text{reg}} \equiv p_R^{\text{pre}} - p_R^{\text{post}}\). The cutoff accuracy contrast converges to
+$$\Delta_{\text{cut}} \;=\; p_{\text{obs}}^{\text{pre}} - p_{\text{obs}}^{\text{post}} \;=\; \lambda(1 - p_R^{\text{pre}}) + \Delta_{\text{reg}}. \qquad (4)$$
+With one observable contrast and two unknowns \((\lambda, \Delta_{\text{reg}})\), \(\lambda\) is point-unidentified: \(\Delta_{\text{cut}} &gt; 0\) can occur at \(\lambda = 0\) whenever \(\Delta_{\text{reg}} &gt; 0\), and \(\Delta_{\text{cut}} = 0\) can occur at \(\lambda &gt; 0\) whenever \(\Delta_{\text{reg}} = -\lambda(1 - p_R^{\text{pre}})\).
+<br>(b) <i>Anonymization leakage:</i> When entity-masked prompts retain re-identification probability \(\rho_{\text{reid}} &gt; 0\), naive anonymized accuracy \(p_{00} = p_R + \rho_{\text{reid}}\lambda(1 - p_R)\) remains biased upward by \(\rho_{\text{reid}}\lambda(1 - p_R)\), and the masking drop \(p_{10} - p_{00} = (1 - \rho_{\text{reid}})\lambda(1 - p_R)\) understates true contamination by factor \((1 - \rho_{\text{reid}})\).</div>
+
+<div class="prop"><b>Proposition 3 (exact 2&times;2 factorial identification and post-cutoff fluency calibration).</b> Evaluate each historical item under the four cells \((E \in \{0,1\}, C \in \{0,1\})\), where \(E=1\) keeps entity cues, \(E=0\) masks them, \(C=0\) is the original prompt, and \(C=1\) is the sign-flipped counterfactual prompt. Under model (1) with zero fluency penalty (\(\delta_{\text{cf}} = 0\)), cell accuracies satisfy
+$$p_{10} = p_R + \lambda(1-p_R), \quad p_{11} = (1-\lambda)p_R, \quad p_{00} = p_R + \rho_{\text{reid}}\lambda(1-p_R), \quad p_{01} = (1-\rho_{\text{reid}}\lambda)p_R. \qquad (5)$$
+All three structural parameters are identified in closed form within the pre-cutoff period alone (immune to \(\Delta_{\text{reg}}\)):
+$$\lambda \;=\; p_{10} - p_{11}, \qquad \rho_{\text{reid}} \;=\; \frac{p_{00} - p_{01}}{p_{10} - p_{11}}, \qquad p_R \;=\; \frac{p_{11}}{1 - (p_{10} - p_{11})} \;=\; \frac{p_{01}}{1 - (p_{00} - p_{01})}. \qquad (6)$$
+The equality of the two \(p_R\) expressions provides an over-identifying specification test \(\Delta_{\text{OID}} = \hat{p}_R^{(E=1)} - \hat{p}_R^{(E=0)} = 0\). If sign-flipped prompts incur a reasoning fluency penalty \(\delta_{\text{cf}} &gt; 0\) (so counterfactual reasoning accuracy is \(p_R - \delta_{\text{cf}}\)), then \(p_{10} - p_{11} = \lambda + (1-\lambda)\delta_{\text{cf}}\); estimating \(\hat{\delta}_{\text{cf}} = p_{10}^{\text{post}} - p_{11}^{\text{post}}\) on strictly post-cutoff items (\(\lambda = 0\)) yields the de-biased estimators
+$$\hat{\lambda}_{\text{deb}} \;=\; \frac{(p_{10} - p_{11}) - \hat{\delta}_{\text{cf}}}{1 - \hat{\delta}_{\text{cf}}}, \qquad \hat{p}_{R,\text{deb}} \;=\; \frac{p_{11}}{1 - \hat{\lambda}_{\text{deb}}} + \hat{\delta}_{\text{cf}}. \qquad (7)$$</div>
+<p>Proof in Appendix A. Equation (6) avoids the central flaw of cutoff splits: because \(p_{10}\) and \(p_{11}\) are measured on the exact same historical items and market regime, \(\Delta_{\text{reg}}\) cancels identically. Equally, because \(p_{00} - p_{01} = \rho_{\text{reid}}\lambda\) measures residual recall directly inside anonymized prompts, the audit detects numerical fingerprinting even when the researcher does not know which cues the model used to recognize the company.</p>
+
+<div class="prop"><b>Proposition 4 (post-cutoff power under cross-sectional event clustering).</b> Suppose a strictly post-cutoff evaluation (\(\lambda = 0\)) tests \(H_0: p_R = 0.50\) against \(H_1: p_R &gt; 0.50\) across \(N\) stock-events grouped into calendar dates of average size \(K\) with pairwise within-date prediction-outcome correlation \(\bar{\rho}\). The effective independent sample size is \(N_{\text{eff}} = N / D_{\text{eff}}\) where \(D_{\text{eff}} = 1 + (K - 1)\bar{\rho}\) is the Kish design effect [6]. Reaching power \(1-\beta\) at one-sided size \(\alpha\) requires
+$$N_{\min} \;=\; D_{\text{eff}}\,\frac{\big(z_{1-\alpha}/2 + z_{1-\beta}\sqrt{p_R(1-p_R)}\big)^2}{(p_R - 0.50)^2}. \qquad (8)$$</div>
+
+<h2>4&nbsp;&nbsp;Empirical fingerprinting and simulation results</h2>
+<h3>4.1&nbsp;&nbsp;Empirical audit: numerical fingerprinting on 520 US equities</h3>
+<p>How large is \(\rho_{\text{reid}}\) in real financial data once company names, tickers, and dates are removed? We construct a database of 20,280 non-overlapping stock-quarters from 520 US equities with complete daily price and volume records over 2005-01-04&ndash;2014-12-31 (39 quarters of 63 trading days). For each stock-quarter, we strip all textual and calendar identifiers and retain only short numerical signatures typical of anonymized LLM financial prompts: (i) a 5-day, 10-day, or 20-day daily return sequence rounded to a fixed grid (0.01% to 2.0%), or (ii) a four-number quarterly summary table (quarterly return, annualized volatility, maximum drawdown rounded to 0.5%, and mean log dollar volume rounded to 0.1). We issue 1,500 blind queries and match each query to the full 20,280-item archive by standardized Euclidean nearest neighbor, counting a match as exact only when both the stock and the exact historical quarter are recovered.</p>
+
+<p class="tcap"><b>Table 1.</b> Exact stock-and-quarter re-identification rate (%) on 20,280 anonymized US stock-quarters (520 stocks, 2005-01-04&ndash;2014-12-31; Top-1 (Top-5))</p>
+<table>
+<thead><tr><th class="l">Return rounding step</th><th>5-day snippet</th><th>10-day snippet</th><th>20-day snippet</th></tr></thead>
+<tbody>
+<tr><td class="l">0.01%</td><td>99.7% (100.0%)</td><td>99.8% (100.0%)</td><td>99.7% (100.0%)</td></tr>
+<tr><td class="l">0.1%</td><td>99.7% (100.0%)</td><td>99.7% (100.0%)</td><td>99.7% (100.0%)</td></tr>
+<tr><td class="l">0.25%</td><td>98.6% (100.0%)</td><td>99.7% (100.0%)</td><td>99.7% (100.0%)</td></tr>
+<tr><td class="l">0.5%</td><td>84.5% (98.9%)</td><td>99.8% (100.0%)</td><td>99.7% (100.0%)</td></tr>
+<tr><td class="l">1%</td><td>45.7% (71.5%)</td><td>97.1% (99.9%)</td><td>99.6% (100.0%)</td></tr>
+<tr><td class="l">2%</td><td>18.6% (32.3%)</td><td>64.1% (81.5%)</td><td>97.1% (99.6%)</td></tr>
+</tbody></table>
+<p class="tnote">1,500 blind queries matched against all 20,280 stock-quarters with no ticker, company name, or date cues. Top-1 requires recovering both exact company and exact quarter.</p>
+
+<p>Table 1 and Figure 1(a) report the recovery rates. At 0.1% rounding (one decimal place in percentage terms, the standard formatting of financial tables), a 5-day return snippet uniquely re-identifies the exact stock and quarter 99.7% of the time; 10-day and 20-day snippets reach 99.7% and 99.7%. Rounding returns to a coarse 0.5% still leaves 5-day re-identification at 84.5% and 10-day re-identification at 99.8%. Even rounding every daily return to the nearest full percentage point (1.0%) leaves 10-day snippets at 97.1% and 20-day snippets at 99.6%; at 2.0% rounding, 20-day snippets remain at 97.1%. The four-number quarterly summary table fares no better: rounded to 0.5% on return/volatility/drawdown and 0.1 on log dollar volume, it achieves 98.9% Top-1 (100.0% Top-5) exact re-identification.</p>
+
+<figure><img src="figs/f1_fingerprinting.png" alt="Figure 1"><figcaption><b>Figure 1.</b> Empirical numerical fingerprinting across 520 US equities (20,280 stock-quarters, 2005-01-04&ndash;2014-12-31). (a) Exact Top-1 stock-and-quarter re-identification rate across return rounding steps, compared against a four-statistic quarterly summary table. (b) Effect of additive noise perturbation (percentage of cross-sectional feature sd) on re-identification.</figcaption></figure>
+
+<p>Figure 1(b) tests whether adding numerical noise defeats fingerprinting. Adding 5% standard-deviation jitter barely dents identification: 20-day snippets remain at 99.8% and four-number quarterly tables at 60.1%. At 10% sd jitter, 20-day snippets still re-identify 99.8% of the time (quarterly tables 26.5%). Only at 20&ndash;50% sd noise does re-identification fall sharply (to 9.3% and 1.6% for quarterly tables, though 20-day snippets still sit at 98.1% even under 20% jitter). Noise large enough to break numerical fingerprints destroys the quantitative precision needed for financial reasoning. Anonymization alone therefore cannot guarantee \(\rho_{\text{reid}} \approx 0\) in quantitative financial prompts.</p>
+
+<h3>4.2&nbsp;&nbsp;Super-linear Sharpe inflation from salience-weighted memorization</h3>
+<p>We evaluate Proposition 1 across 200,000 simulated monthly stock-events with Student-\(t\) (4 df) returns (8% monthly sd, matching single-stock earnings/monthly return tails), translating event-level directional predictions into an equal-weighted 40-stock cross-sectional book (pairwise residual correlation 0.05). Table 2 and Figure 2 compare uniform memorization, quadratic salience memorization (\(p_i \propto |r_i|^2\)), and top-tail memorization (\(|r_i| \ge q_{1-\lambda}\)).</p>
+
+<p class="tcap"><b>Table 2.</b> Annualized portfolio Sharpe ratio of a zero-skill model (\(p_R = 0.50\)) under three memorization patterns (200,000 Student-\(t_4\) stock-events)</p>
+<table>
+<thead><tr><th class="l">Memorization \(\lambda\)</th><th>Uniform acc.</th><th>Uniform Sharpe</th><th>Salience (\(|r|^2\)) Sharpe</th><th>Top-tail Sharpe</th><th>Tail / Uniform</th></tr></thead>
+<tbody>
+<tr><td class="l">1%</td><td>50.4%</td><td>0.03</td><td>0.25</td><td>0.53</td><td>16.7&times;</td></tr>
+<tr><td class="l">2%</td><td>50.9%</td><td>0.13</td><td>0.53</td><td>0.90</td><td>6.7&times;</td></tr>
+<tr><td class="l">5%</td><td>52.3%</td><td>0.39</td><td>1.29</td><td>1.77</td><td>4.6&times;</td></tr>
+<tr><td class="l">10%</td><td>54.9%</td><td>0.84</td><td>2.39</td><td>2.94</td><td>3.5&times;</td></tr>
+<tr><td class="l">20%</td><td>59.9%</td><td>1.79</td><td>4.27</td><td>4.82</td><td>2.7&times;</td></tr>
+</tbody></table>
+<p class="tnote">40-stock equal-weighted cross-sectional monthly book (pairwise correlation 0.05). Uniform acc. is \(0.50 + 0.50\lambda\); top-tail memorization achieves the identical directional accuracy while yielding 3.4&times;&ndash;6.1&times; higher Sharpe.</p>
+
+<p>At zero reasoning skill (\(p_R = 0.50\)), memorizing just 2% of events lifts directional accuracy only 1 percentage point (to 50.9%) and uniform Sharpe to 0.13, yet top-tail memorization lifts annualized Sharpe to 0.90 (a 6.7&times; multiplier). At \(\lambda = 5\%\), directional accuracy is 52.3% under all three patterns, while annualized Sharpe jumps from 0.39 (uniform) to 1.29 (quadratic salience) and 1.77 (top tail, 4.6&times;). At \(\lambda = 10\%\), top-tail memorization produces a Sharpe of 2.94 from a coin flip. Figure 2(b) shows the same distortion on a genuinely informative model (\(p_R = 0.53\), true uncontaminated Sharpe 0.58): adding 5% salience or top-tail memorization inflates apparent Sharpe to 1.84 and 2.29, making a modest signal look like an institutional outlier.</p>
+
+<figure><img src="figs/f2_sharpe_inflation.png" alt="Figure 2"><figcaption><b>Figure 2.</b> Super-linear Sharpe inflation across memorization rate \(\lambda\) (200,000 heavy-tailed stock-events, 40-stock monthly book). (a) Zero-skill model (\(p_R = 0.50\)). (b) Modest-skill model (\(p_R = 0.53\), true Sharpe 0.58).</figcaption></figure>
+
+<h3>4.3&nbsp;&nbsp;Regime confounding in cutoff splits</h3>
+<p>Figure 3 quantifies Proposition 2(a) across 2,000 Monte Carlo cutoff audits (\(n_{\text{pre}} = 1{,}000\), \(n_{\text{post}} = 400\), \(p_R^{\text{post}} = 0.54\)). When baseline market predictability is 4 percentage points higher before the cutoff than after (\(\Delta_{\text{reg}} = +4\) pp, typical of moving from a high-dispersion macro/earnings period into a quieter one), a completely clean model (\(\lambda = 0\)) is falsely flagged as contaminated 27% of the time at \(z &gt; 1.96\) (55% at \(\Delta_{\text{reg}} = +6\) pp). Conversely, when post-cutoff predictability is higher (\(\Delta_{\text{reg}} = -4\) pp), a model with 10% contamination is flagged only 5% of the time (down from 34% when \(\Delta_{\text{reg}} = 0\)). Cutoff splits cannot distinguish memorization from non-stationary financial regimes.</p>
+
+<figure><img src="figs/f3_cutoff_confound.png" alt="Figure 3"><figcaption><b>Figure 3.</b> Cutoff-split confounding across 2,000 Monte Carlo audits (\(n_{\text{pre}} = 1{,}000\), \(n_{\text{post}} = 400\)). (a) Mean observed cutoff drop \(p_{\text{pre}} - p_{\text{post}}\) versus regime shift \(\Delta_{\text{reg}}\). (b) Contamination flag rate (\(z &gt; 1.96\)) as a function of \(\Delta_{\text{reg}}\).</figcaption></figure>
+
+<h3>4.4&nbsp;&nbsp;Performance of the 2&times;2 factorial estimator</h3>
+<p>We verify Proposition 3 across 2,000 paired Monte Carlo audits of \(N = 1{,}000\) items with true reasoning accuracy \(p_R =\) 56%. Table 3 and Figure 4(a) compare naive entity anonymization (\(p_{00}\)) against the 2&times;2 factorial estimator (6). At \(\lambda = 20\%\) and \(\rho_{\text{reid}} = 60\%\), raw accuracy is 64.8% and naive anonymization still reads 61.2% (an upward bias of +5.2 pp). The 2&times;2 factorial estimator recovers \(\hat{\lambda} =\) 20.0% (sd 1.2 pp) and \(\hat{p}_R =\) 56.0% (sd 1.7 pp). At \(\lambda = 30\%\) and \(\rho_{\text{reid}} = 60\%\), naive anonymization rises to 63.9%, while the factorial estimator stays at 56.0%.</p>
+
+<p class="tcap"><b>Table 3.</b> Recovery of contamination \(\lambda\) and reasoning accuracy \(p_R\) by the 2&times;2 factorial estimator (true \(p_R =\) 56%, \(N = 1{,}000\), 2,000 audits)</p>
+<table>
+<thead><tr><th class="l">True \(\lambda\) / \(\rho_{\text{reid}}\)</th><th>Raw \(p_{10}\)</th><th>Naive anon. \(p_{00}\)</th><th>Factorial \(\hat{\lambda}\) (sd)</th><th>Factorial \(\hat{p}_R\) (sd)</th></tr></thead>
+<tbody>
+<tr><td class="l">0% / 0%</td><td>56.0%</td><td>56.0%</td><td>0.0% (0.0)</td><td>56.0% (1.6)</td></tr>
+<tr><td class="l">10% / 30%</td><td>60.4%</td><td>57.3%</td><td>10.0% (0.9)</td><td>56.0% (1.6)</td></tr>
+<tr><td class="l">10% / 60%</td><td>60.4%</td><td>58.6%</td><td>10.0% (0.9)</td><td>56.0% (1.6)</td></tr>
+<tr><td class="l">20% / 30%</td><td>64.8%</td><td>58.7%</td><td>20.0% (1.3)</td><td>56.0% (1.7)</td></tr>
+<tr><td class="l">20% / 60%</td><td>64.8%</td><td>61.2%</td><td>20.0% (1.2)</td><td>56.0% (1.7)</td></tr>
+<tr><td class="l">30% / 60%</td><td>69.2%</td><td>63.9%</td><td>30.0% (1.4)</td><td>56.0% (1.8)</td></tr>
+</tbody></table>
+<p class="tnote">Values are means across 2,000 audits (standard deviations in percentage points in parentheses). Naive anonymization equals \(p_{00}\); factorial \(\hat{p}_R\) averages the two over-identifying estimates in (6).</p>
+
+<p>Figure 4(b) tests the main vulnerability of counterfactual evaluation: sign-flipped financial prompts can read slightly less naturally than authentic filings, lowering reasoning accuracy by a fluency penalty \(\delta_{\text{cf}} &gt; 0\). At \(\lambda = 20\%\) and \(\delta_{\text{cf}} = 4\) pp, the uncalibrated contrast \(p_{10} - p_{11}\) overstates contamination at 23.2%. Running the identical original-versus-flipped pair on \(n_{\text{cal}} = 400\) strictly post-cutoff items measures \(\hat{\delta}_{\text{cf}}\) directly and applies (7), restoring unbiased recovery: \(\hat{\lambda}_{\text{deb}} =\) 20.0% and \(\hat{p}_{R,\text{deb}} =\) 55.9%.</p>
+
+<figure><img src="figs/f4_factorial.png" alt="Figure 4"><figcaption><b>Figure 4.</b> Finite-sample behavior of the 2&times;2 factorial estimator (2,000 audits, \(N=1{,}000\), true \(p_R = 56\%\)). (a) Naive anonymization versus factorial \(\hat{p}_R\) across contamination \(\lambda\) and re-identification \(\rho_{\text{reid}}\). (b) Uncalibrated versus post-cutoff-calibrated estimates under a counterfactual fluency penalty \(\delta_{\text{cf}}\) (true \(\lambda = 20\%\)).</figcaption></figure>
+
+<h2>5&nbsp;&nbsp;The post-cutoff statistical power barrier</h2>
+<p>If pre-cutoff evaluations are vulnerable to numerical fingerprinting, why not restrict all evaluation strictly to post-cutoff dates (\(t &gt; t_c\))? Proposition 4 shows that post-cutoff evaluation is clean in bias but severely constrained in sample size. Financial events do not arrive independently: quarterly earnings releases cluster into four three-week windows per year, and cross-sectional stock returns share market and sector factors [6, 7]. If \(K = 50\) stocks report during the same week with pairwise prediction-outcome correlation \(\bar{\rho} = 0.05\text{--}0.10\), the Kish design effect is \(D_{\text{eff}} = 3.5\text{--}5.9\).</p>
+
+<p class="tcap"><b>Table 4.</b> Minimum post-cutoff sample size \(N_{\min}\) required for 80% power to reject \(p_R = 0.50\) (one-sided \(\alpha = 0.05\))</p>
+<table>
+<thead><tr><th class="l">True reasoning \(p_R\) (IC)</th><th>\(D_{\text{eff}} = 1\)</th><th>\(D_{\text{eff}} = 3\)</th><th>\(D_{\text{eff}} = 6\)</th><th>\(D_{\text{eff}} = 10\)</th></tr></thead>
+<tbody>
+<tr><td class="l">52% (IC = 0.04)</td><td>3,863</td><td>11,587</td><td>23,173</td><td>38,621</td></tr>
+<tr><td class="l">53% (IC = 0.06)</td><td>1,716</td><td>5,146</td><td>10,292</td><td>17,153</td></tr>
+<tr><td class="l">55% (IC = 0.10)</td><td>617</td><td>1,849</td><td>3,697</td><td>6,162</td></tr>
+<tr><td class="l">58% (IC = 0.16)</td><td>240</td><td>719</td><td>1,437</td><td>2,395</td></tr>
+</tbody></table>
+<p class="tnote">\(D_{\text{eff}} = 1 + (K - 1)\bar{\rho}\) reflects cross-sectional clustering across simultaneous earnings or rebalancing dates.</p>
+
+<p>Table 4 and Figure 5 quantify the resulting power cliff. Realistic institutional financial signals carry directional accuracy near \(p_R = 0.52\text{--}0.55\) (IC \(= 0.04\text{--}0.10\)). At \(p_R = 0.53\), even with completely independent observations (\(D_{\text{eff}} = 1\)), 80% power requires 1,716 post-cutoff events. Under realistic date clustering (\(D_{\text{eff}} = 3\text{--}6\)), required sample size rises to 5,146&ndash;10,292 events (17,153 at \(D_{\text{eff}} = 10\)). At \(p_R = 0.52\) and \(D_{\text{eff}} = 3\), 80% power needs 11,587 events. By contrast, published post-cutoff LLM finance evaluations typically span 6&ndash;18 months after a model release (200&ndash;800 events). At \(N = 400\) and \(p_R = 0.53\), actual power is only 17% at \(D_{\text{eff}} = 3\) and 12% at \(D_{\text{eff}} = 6\) (25% at \(N = 800, D_{\text{eff}} = 3\)). Post-cutoff null results at \(N &lt; 1{,}000\) are therefore uninformative about genuine low-IC skill, while post-cutoff "wins" at \(N \approx 400\) suffer severe winner's curse.</p>
+
+<figure><img src="figs/f5_power.png" alt="Figure 5"><figcaption><b>Figure 5.</b> Post-cutoff statistical power under cross-sectional event clustering (one-sided \(\alpha = 0.05\)). (a) Power curve for \(p_R = 0.53\) (IC = 0.06) across sample size \(N\) and design effect \(D_{\text{eff}}\); shaded band marks typical published post-cutoff sample sizes. (b) Minimum sample size \(N_{\min}\) for 80% power across skill levels \(p_R\).</figcaption></figure>
+
+<h2>6&nbsp;&nbsp;Discussion and audit protocol</h2>
+<p><b>Limitations.</b> Four simplifications bound our analysis. First, our fingerprinting experiment matches numerical vectors via Euclidean nearest neighbor against a clean price archive; an LLM's internal parametric memory is lossy, so \(\rho_{\text{reid}}\) in a real LLM will sit below our 99.7%&ndash;98.9% ceiling on obscure small caps while approaching it on heavily covered S&amp;P 500 names and crisis quarters. Second, our mixture model (1) treats memorization as binary (\(M_i \in \{0,1\}\)); partial recall (remembering a company's multi-year trend rather than one quarter's jump) corresponds to a continuous recall weight that the 2&times;2 factorial contrast still captures as an effective \(\lambda\). Third, constructing faithful sign-flipped financial counterfactuals requires domain care so that accounting identities remain internally coherent (revenue, margin, and EPS changes must move consistently); incoherent edits enlarge \(\delta_{\text{cf}}\). Fourth, we evaluate directional binary tasks; continuous return-forecasting prompts require a regression analog of (6) replacing accuracies with signed forecast-return covariances.</p>
+<p><b>Minimum audit protocol for live LLM-finance studies.</b> Combining our theoretical and empirical results yields a concrete four-step protocol for any paper claiming LLM forecasting skill on historical markets:</p>
+<ol>
+<li><b>Report a numerical re-identification ceiling:</b> before claiming anonymization removed leakage, run a blind nearest-neighbor match (as in Section 4.1) on the exact numerical fields retained in the anonymized prompt and report Top-1/Top-5 recovery.</li>
+<li><b>Run the 2&times;2 factorial counterfactual-anonymization audit on pre-cutoff data:</b> report all four cell accuracies \((p_{10}, p_{11}, p_{00}, p_{01})\), the implied contamination \(\hat{\lambda}\), residual fingerprinting \(\hat{\rho}_{\text{reid}}\), and the over-identification check \(\Delta_{\text{OID}}\).</li>
+<li><b>Calibrate counterfactual fluency post-cutoff:</b> run the identical original-versus-flipped pair on strictly post-cutoff events (where \(\lambda = 0\)) to measure \(\hat{\delta}_{\text{cf}}\) and apply the de-biased estimator (7).</li>
+<li><b>Report date-clustered standard errors and post-cutoff power:</b> compute empirical \(D_{\text{eff}}\) across simultaneous event dates and state the minimum detectable \(p_R\) at 80% power alongside both accuracy and Sharpe (checking sensitivity to dropping the top 5% of \(|r_i|\) moves to expose salience-driven Sharpe inflation).</li>
+</ol>
+<p>A model that retains positive \(\hat{p}_{R,\text{deb}} &gt; 0.50\) under the calibrated 2&times;2 audit, survives removal of top-tail moves, and passes a properly powered post-cutoff test provides credible evidence of financial reasoning. A model whose performance vanishes under sign-flipped counterfactuals or concentrates in the top 5% of historical moves exhibits memorization rather than reasoning.</p>
+
+<h2>7&nbsp;&nbsp;Conclusion</h2>
+<p>Standard defenses against temporal contamination in financial language models do not identify what they claim to measure. Stripping company names and dates fails on real US equities because brief rounded return vectors and four-statistic quarterly tables still uniquely fingerprint 99.7% to 98.9% of stock-quarters. Pre-versus-post cutoff contrasts conflate contamination with market regime shifts, while salience-weighted memorization of just 5% of historical tail events inflates a zero-skill coin flip into an annualized Sharpe of 1.77. Pairing entity masking with sign-flipped counterfactual prompts identifies contamination, residual fingerprinting, and genuine reasoning accuracy within the same market regime, and post-cutoff calibration removes counterfactual fluency bias. Separating memory from reasoning in finance requires controlled factorial perturbation and realistic power accounting, not cosmetic masking.</p>
+
+<h2>Appendix A&nbsp;&nbsp;Proofs</h2>
+<p><b>Proposition 1.</b> Under (1) with \(\lambda_i = \lambda\), \(\Pr(\hat{y}_i = y_i) = \lambda \cdot 1 + (1-\lambda) p_R = p_R + \lambda(1-p_R)\), and \(\mathrm{IC}_{\text{obs}} = 2 p_{\text{obs}} - 1 = \delta_R + \lambda(1-\delta_R)\). For portfolio Sharpe at \(p_R = 0.50\) with symmetric \(r_i\), under uniform memorization \(\mathbb{E}[\hat{y}_i r_i] = \lambda \mathbb{E}[|r|]\) and \(\mathrm{Var}(\hat{y}_i r_i) = \sigma_r^2 - \lambda^2 (\mathbb{E}[|r|])^2\). Under top-\(\lambda\) tail memorization (\(M_i = \mathbf{1}\{|r_i| \ge q_{1-\lambda}\}\)), \(\mathbb{E}[\hat{y}_i r_i] = \mathbb{E}[|r|\,\mathbf{1}\{|r| \ge q_{1-\lambda}\}] = \lambda \mathbb{E}[|r| \mid |r| \ge q_{1-\lambda}]\) and \(\mathrm{Var}(\hat{y}_i r_i) = \sigma_r^2 - (\mathbb{E}[\hat{y}_i r_i])^2\). Dividing the two event-level Sharpe ratios yields (3); because \(\mathbb{E}[|r| \mid |r| \ge q_{1-\lambda}] &gt; \mathbb{E}[|r|]\), the square-root variance factor exceeds 1, establishing the inequality. \(\square\)</p>
+<p><b>Proposition 2.</b> Immediate from substituting \(p_{\text{obs}}^{\text{pre}} = p_R^{\text{pre}} + \lambda(1 - p_R^{\text{pre}})\) and \(p_{\text{obs}}^{\text{post}} = p_R^{\text{post}}\) into \(\Delta_{\text{cut}} = p_{\text{obs}}^{\text{pre}} - p_{\text{obs}}^{\text{post}}\), and replacing \(\lambda\) by \(\rho_{\text{reid}}\lambda\) in (2) for anonymized prompts. \(\square\)</p>
+<p><b>Proposition 3.</b> Under (5), \(p_{10} - p_{11} = [p_R + \lambda(1-p_R)] - (1-\lambda)p_R = \lambda\) identically for all \(p_R\). Replacing \(\lambda\) by \(\rho_{\text{reid}}\lambda\) gives \(p_{00} - p_{01} = \rho_{\text{reid}}\lambda\), so \((p_{00}-p_{01})/(p_{10}-p_{11}) = \rho_{\text{reid}}\) whenever \(\lambda &gt; 0\). Solving \(p_{11} = (1-\lambda)p_R\) and \(p_{01} = (1-\rho_{\text{reid}}\lambda)p_R\) for \(p_R\) gives both expressions in (6). Under a counterfactual fluency penalty \(\delta_{\text{cf}}\), \(p_{11} = (1-\lambda)(p_R - \delta_{\text{cf}})\), so \(p_{10} - p_{11} = \lambda + (1-\lambda)\delta_{\text{cf}}\). Solving for \(\lambda\) yields \(\lambda = [(p_{10}-p_{11}) - \delta_{\text{cf}}]/(1 - \delta_{\text{cf}})\), and substituting into \(p_{11}/(1-\lambda) = p_R - \delta_{\text{cf}}\) gives (7). On strictly post-cutoff prompts (\(\lambda=0\)), \(p_{10}^{\text{post}} - p_{11}^{\text{post}} = p_R^{\text{post}} - (p_R^{\text{post}} - \delta_{\text{cf}}) = \delta_{\text{cf}}\). \(\square\)</p>
+<p><b>Proposition 4.</b> For binary outcomes \(Z_i = \mathbf{1}\{\hat{y}_i = y_i\}\) grouped in clusters of size \(K\) with intra-cluster correlation \(\bar{\rho}\), the variance of the sample mean \(\bar{Z}\) is \(\mathrm{Var}(Z_i)[1 + (K-1)\bar{\rho}]/N = p(1-p)/N_{\text{eff}}\) [6]. Equating the one-sided normal rejection threshold \(0.5 + z_{1-\alpha}\sqrt{0.25/N_{\text{eff}}}\) to the \(1-\beta\) quantile under \(H_1\), \(p_R - z_{1-\beta}\sqrt{p_R(1-p_R)/N_{\text{eff}}}\), and solving for \(N = D_{\text{eff}} N_{\text{eff}}\) gives (8). \(\square\)</p>
+
+<h2>References</h2>
+<ol class="refs">
+<li>Lopez-Lira, A., &amp; Tang, Y. (2023). Can ChatGPT forecast stock price movements? Return predictability and large language models. SSRN Working Paper 4412788.</li>
+<li>Kim, A., Muhn, M., &amp; Nikolaev, V. (2024). Financial statement analysis with large language models. Chicago Booth Research Paper 24-11.</li>
+<li>Chen, Y., Kelly, B. T., &amp; Xiu, D. (2023). Expected returns and large language models. Working Paper, University of Chicago.</li>
+<li>Glasserman, P., &amp; Lin, C. (2024). Assessing look-ahead bias in stock return predictions generated by GPT sentiment analysis. SSRN Working Paper 4632620.</li>
+<li>Sarkar, S. K., &amp; Vafa, K. (2024). Lookahead bias in pretrained language models. SSRN Working Paper 4754678.</li>
+<li>Kish, L. (1965). <i>Survey Sampling</i>. John Wiley &amp; Sons.</li>
+<li>Petersen, M. A. (2009). Estimating standard errors in finance panel data sets: comparing approaches. <i>Review of Financial Studies</i>, 22(1), 435&ndash;480.</li>
+<li>Carlini, N., Ippolito, D., Jagielski, M., Lee, K., Tramer, F., &amp; Zhang, C. (2023). Quantifying memorization across neural language models. <i>ICLR 2023</i>.</li>
+<li>Sainz, O., Campos, J. A., Garc&iacute;a-Ferrero, I., Etxaniz, J., de Lacalle, O. L., &amp; Agirre, E. (2023). NLP evaluation in trouble: on the need to measure LLM data contamination for each benchmark. <i>EMNLP 2023 Findings</i>.</li>
+<li>Oren, Y., Meister, N., Chatterji, N., Ladhak, F., &amp; Hashimoto, T. B. (2024). Proving test set contamination in black-box language models. <i>ICLR 2024</i>.</li>
+<li>Bailey, D. H., &amp; L&oacute;pez de Prado, M. (2014). The deflated Sharpe ratio: correcting for selection bias, backtest overfitting and non-normality. <i>Journal of Portfolio Management</i>, 40(5), 94&ndash;107.</li>
+<li>McLean, R. D., &amp; Pontiff, J. (2016). Does academic research destroy stock return predictability? <i>Journal of Finance</i>, 71(1), 5&ndash;32.</li>
+</ol>
+</body>
+</html>
